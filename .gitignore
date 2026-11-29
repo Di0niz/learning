@@ -1,0 +1,28 @@
+# Публикуется только то, что перечислено ниже. Домашние работы, сканы,
+# профиль автора (telegram/homework, README) и скачанные результаты остаются локально.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/_shared/
+!/cloud/
+
+!/drawing/
+/drawing/*
+!/drawing/course.html
+
+!/reading/
+/reading/*
+!/reading/course.html
+
+!/telegram/
+/telegram/*
+!/telegram/course.html
+
+!/speaking/
+/speaking/*
+!/speaking/index.html
+
+/cloud/.token
+/cloud/.bucket
+.DS_Store

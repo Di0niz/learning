@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скорочтение: курс на 8 недель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Literata:opsz,wght@7..72,400;7..72,500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Раскладка: слева оглавление с прогрессом, справа одна рабочая колонка. Тёплая «бумажная» палитра, текст для чтения набран шрифтом Literata. */
+:root{
+  --bg:#f5f2ea; --surface:#fffdf8; --sunk:#ebe6da; --ink:#1f1b16; --muted:#665d51; --line:#ddd5c5;
+  --accent:#9a3412; --accent-ink:#ffffff; --accent-soft:#f6e3d6; --mark:#ffd98a;
+  --ok:#1b7f47; --warn:#a85a00; --bad:#b83227; --ok-soft:#e1f3e8; --warn-soft:#fbeed9; --bad-soft:#f9e3e0;
+  --s1:#2a78d6; --s2:#d2691e;
+  --f-display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#15120f; --surface:#1e1a16; --sunk:#191511; --ink:#ece5da; --muted:#a59b8c; --line:#372f27;
+    --accent:#f0a070; --accent-ink:#2a1206; --accent-soft:#3b2416; --mark:#6b5410;
+    --ok:#5fd093; --warn:#f0b05a; --bad:#f08a80; --ok-soft:#143524; --warn-soft:#3a2a10; --bad-soft:#3d1c18;
+    --s1:#3987e5; --s2:#d2691e;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+code{font:400 .86em var(--f-mono);background:var(--sunk);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:20px 14px 28px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;flex-direction:column;gap:2px;padding:0 8px 14px;text-decoration:none;color:var(--ink)}
+.brand b{font:700 15px/1.3 var(--f-display);letter-spacing:-.01em}
+.brand span{font-size:13px;color:var(--muted)}
+.total{padding:0 8px 14px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.prog{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden;flex:1}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .25s}
+.navgroup{margin:14px 8px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.side nav a{display:grid;grid-template-columns:26px 1fr auto;gap:6px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+.side nav a.plain{grid-template-columns:1fr}
+.side nav a:hover{background:var(--sunk)}
+.side nav a[aria-current="page"]{background:var(--accent-soft);font-weight:600}
+.nn{font:600 12px var(--f-mono);color:var(--muted)}
+.np{font:400 11px var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.np.done{color:var(--ok);font-weight:600}
+.menubtn{display:none}
+
+main{padding:36px clamp(16px,5vw,64px) 80px;min-width:0}
+.view{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.eyebrow{margin:0 0 8px;font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0 0 14px;font:700 clamp(22px,3.4vw,30px)/1.2 var(--f-display);letter-spacing:-.02em;text-wrap:balance}
+h2{font:600 19px/1.3 var(--f-body);margin:0 0 12px;text-wrap:balance}
+h3{font:600 15px/1.3 var(--f-body);margin:18px 0 8px}
+h4{font:600 15px/1.35 var(--f-body);margin:20px 0 6px}
+p{margin:0 0 10px}
+.lead{font-size:17px;color:var(--muted);max-width:62ch}
+.meta{margin:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.meta div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+.meta dt{color:var(--muted)}.meta dd{margin:0}
+.wbar{display:flex;align-items:center;gap:12px;margin-top:16px;font:400 12px var(--f-mono);color:var(--muted);flex-wrap:wrap}
+.wbar .prog{min-width:120px}
+
+.card,.day,.konspekt,.tpl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.konspekt{border-left:4px solid var(--accent);padding:0}
+.konspekt summary{cursor:pointer;padding:14px 20px;font-weight:600;list-style-position:inside}
+.kbody{padding:0 22px 18px}
+.kbody h4:first-child{margin-top:4px}
+.kbody ul,.kbody ol,.day ul{margin:0 0 10px;padding-left:22px}
+.kbody li,.day li{margin-bottom:4px}
+.formula{font:400 14px/1.6 var(--f-mono);background:var(--accent-soft);border-radius:6px;padding:10px 14px}
+blockquote{margin:0 0 10px;padding:10px 16px;border-left:3px solid var(--line);background:var(--sunk);border-radius:0 6px 6px 0}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.ex>div{border-radius:8px;padding:10px 14px;font-size:15px}
+.ex p{margin:0}
+.ex-bad{background:var(--bad-soft)}.ex-good{background:var(--ok-soft)}
+.ex-tag{display:block;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.ex-bad .ex-tag{color:var(--bad)}.ex-good .ex-tag{color:var(--ok)}
+.tbl{overflow-x:auto;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12.5px;letter-spacing:.03em;text-transform:uppercase}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+.daynav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.daynav button{font:500 13px var(--f-body);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.daynav button:hover{border-color:var(--accent)}
+.daynav button.full{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.day{scroll-margin-top:56px}
+.day h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.dnum{font:600 12px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.dmin{font:400 12px var(--f-mono);color:var(--muted);margin-left:auto}
+.badge{font:500 11px var(--f-mono);background:var(--ok-soft);color:var(--ok);padding:2px 8px;border-radius:999px}
+.task{padding:12px 0;border-top:1px solid var(--line)}
+.task-body{padding-left:30px}
+.task-body:empty{display:none}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:start;cursor:pointer;padding:3px 0;font-weight:500}
+.task>.chk{margin-bottom:6px}
+.chk input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.num{display:grid;grid-template-columns:22px 1fr;gap:4px}
+.num span{color:var(--muted);font-variant-numeric:tabular-nums}
+.hint{font-size:13.5px;color:var(--muted);margin:6px 0 4px}
+textarea,input[type=text],input[type=number],input[type=date],select{font:400 15px/1.5 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 11px;width:100%}
+textarea{resize:vertical;min-height:72px;display:block;margin:4px 0 10px}
+textarea:focus,input:focus,select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.result{margin:12px 0 0;padding:10px 14px;background:var(--sunk);border-radius:7px;font-size:14.5px}
+.wchecklist .chk{font-weight:400}
+.export{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.btn{font:600 14px var(--f-body);padding:8px 14px;border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pager{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.pager a{text-decoration:none}
+
+.cmap{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cmap a{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface)}
+.cmap a:hover{border-color:var(--accent)}
+.cn{font:700 14px var(--f-display);color:var(--accent);padding-top:2px}
+.ct{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ct span{font-size:13.5px;color:var(--muted)}
+.cp{font:400 12px var(--f-mono);color:var(--muted);white-space:nowrap;padding-top:3px}
+.next{border-left:4px solid var(--accent)}
+.next p{margin:0}
+.next .row{margin-top:10px}
+.rules{margin:0;padding-left:20px}.rules li{margin-bottom:6px}
+
+.tgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+#tr-text{min-height:300px;font-size:15.5px}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.counts div{background:var(--sunk);border-radius:8px;padding:8px 10px}
+.counts b{display:block;font:600 20px var(--f-mono);font-variant-numeric:tabular-nums}
+.counts span{font-size:12px;color:var(--muted)}
+.checks{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.checks li{display:grid;grid-template-columns:62px 1fr;gap:8px;align-items:start}
+.pill{font:600 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;padding:3px 0;border-radius:4px;text-align:center}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.info{background:var(--sunk);color:var(--muted)}
+.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px;max-height:340px;overflow:auto}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.tpl pre,.preview{font-family:var(--f-body)}
+.tpl pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 12px;font-size:14.5px;line-height:1.55}
+.tnote{font:400 12px var(--f-mono);color:var(--muted);margin-left:6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fgrid label,.field{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+.fgrid .wide{grid-column:1/-1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kpi{background:var(--sunk);border-radius:8px;padding:12px 14px}
+.kpi b{display:block;font:600 24px var(--f-mono);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi em{display:block;font-style:normal;font-size:13.5px;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:10}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
+
+@media (max-width:900px){
+  .app{display:block}
+  .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}
+  .brand{padding:0 0 8px}.total{padding:0 0 8px}
+  .menubtn{display:inline-block}
+  .side nav{display:none}.side.open nav{display:block}
+  main{padding-top:22px}
+  .tgrid{grid-template-columns:1fr}
+  .meta div{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:520px){.ex{grid-template-columns:1fr}.counts{grid-template-columns:1fr 1fr}.card,.day,.tpl{padding:16px}.task-body{padding-left:0}.kpis{grid-template-columns:1fr}}
+
+/* --- тренажёры чтения --- */
+.reader{position:relative;font:400 19px/1.75 var(--f-read);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px 22px;max-height:62vh;overflow-y:auto;max-width:68ch}
+.reader p{margin:0 0 14px}.reader p:last-child{margin:0}
+.reader span.on{background:var(--mark);border-radius:3px;box-shadow:0 0 0 3px var(--mark)}
+.reader span.past{color:var(--muted)}
+.clock{font:600 14px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.stbar{position:sticky;top:0;background:var(--surface);padding:6px 0 12px;z-index:1}
+.stbar .clock{font-size:18px;color:var(--ink);min-width:54px}
+.ctrl{display:grid;grid-template-columns:minmax(0,2fr) minmax(120px,1fr);gap:16px;align-items:end;margin-bottom:10px}
+.ctrl .field{font-size:13px;color:var(--muted)}.ctrl .field b{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 0;height:24px}
+.chip{font:500 13px var(--f-body);padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.basebtns .hint{margin:0}
+.stage{display:grid;place-items:center;min-height:190px;margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font:500 clamp(24px,4.6vw,40px)/1.3 var(--f-read);text-align:center;padding:20px;overflow-wrap:anywhere}
+.stage.idle{font:400 16px/1.5 var(--f-body);color:var(--muted)}
+.fb{min-height:1.6em;margin:10px 0 4px;font-weight:600}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.srcbox{padding:0}.srcbox summary{cursor:pointer;padding:14px 20px;font-weight:600;list-style-position:inside}
+.srcbox textarea,.srcbox .hint{margin:0 20px 14px;width:calc(100% - 40px)}
+.sgrid{display:grid;gap:6px;max-width:440px}
+.sgrid button{aspect-ratio:1;font:600 clamp(15px,3.6vw,22px) var(--f-mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:0}
+.sgrid button:hover{border-color:var(--accent)}
+.sgrid button.bad{background:var(--bad-soft);border-color:var(--bad)}
+.q{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0}
+.q legend{font-weight:600;padding:0;margin-bottom:6px;float:left;width:100%}
+.q .chk{font-weight:400;clear:both}
+.q .chk input{accent-color:var(--accent)}
+.kpis.k3{grid-template-columns:repeat(3,1fr)}
+ul.rules{list-style:disc}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 6px}
+.sw{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.sw.s1{background:var(--s1)}.sw.s2{background:var(--s2)}
+.chartbox{position:relative}
+.chartbox svg{display:block;width:100%;height:auto}
+.chartbox .grid{stroke:var(--line);stroke-width:1}
+.chartbox .ax{font:400 11px var(--f-mono);fill:var(--muted)}
+.chartbox .lab{font:500 12px var(--f-body);fill:var(--ink)}
+.chartbox .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chartbox .ln.s1{stroke:var(--s1)}.chartbox .ln.s2{stroke:var(--s2)}
+.chartbox .pt{stroke:var(--surface);stroke-width:2}
+.chartbox .pt.s1{fill:var(--s1)}.chartbox .pt.s2{fill:var(--s2)}
+.chartbox .cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.chartbox .hit{fill:transparent;cursor:crosshair;outline:none}
+.tip{position:absolute;top:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.5;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:3}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr}.kpis.k3{grid-template-columns:1fr}.reader{font-size:17px;padding:14px 16px}}
+.q .chk input:checked+span,.chk.keep input:checked+span{color:var(--ink);text-decoration:none}
+.q .chk input:checked+span{font-weight:600}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side" id="side">
+  <a class="brand" href="#start"><b>Скорочтение</b><span>курс на 8 недель</span></a>
+  <div class="total"><span id="total-label">Прогресс курса</span><div class="prog"><i id="total-bar"></i></div></div>
+  <button type="button" class="btn ghost menubtn" id="menubtn" aria-expanded="false">Оглавление</button>
+  <nav aria-label="Оглавление">
+    <a class="plain" href="#start" data-nav="start">Старт и карта курса</a>
+<p class="navgroup">Месяц 1</p>
+<a href="#week-01" data-nav="week-01"><span class="nn">01</span><span class="nt">Точка отсчёта и ведущая строка</span><span class="np" data-navprog="1"></span></a>
+<a href="#week-02" data-nav="week-02"><span class="nn">02</span><span class="nt">Глаза: меньше остановок, смысловые группы</span><span class="np" data-navprog="2"></span></a>
+<a href="#week-03" data-nav="week-03"><span class="nn">03</span><span class="nt">Внутренняя речь: приглушаем проговаривание</span><span class="np" data-navprog="3"></span></a>
+<a href="#week-04" data-nav="week-04"><span class="nn">04</span><span class="nt">Темп и понимание</span><span class="np" data-navprog="4"></span></a>
+<p class="navgroup">Месяц 2</p>
+<a href="#week-05" data-nav="week-05"><span class="nn">05</span><span class="nt">Обзор текста: сначала карта, потом чтение</span><span class="np" data-navprog="5"></span></a>
+<a href="#week-06" data-nav="week-06"><span class="nn">06</span><span class="nt">Просмотровое и поисковое чтение</span><span class="np" data-navprog="6"></span></a>
+<a href="#week-07" data-nav="week-07"><span class="nn">07</span><span class="nt">Гибкая скорость и сложные тексты</span><span class="np" data-navprog="7"></span></a>
+<a href="#week-08" data-nav="week-08"><span class="nn">08</span><span class="nt">Закрепление и личная система чтения</span><span class="np" data-navprog="8"></span></a>
+    <p class="navgroup">Тренажёры</p>
+<a class="plain" href="#speedtest" data-nav="speedtest">Замер скорости</a>
+<a class="plain" href="#pacer" data-nav="pacer">Ведущая строка</a>
+<a class="plain" href="#rsvp" data-nav="rsvp">Поток слов</a>
+<a class="plain" href="#flash" data-nav="flash">Вспышка</a>
+<a class="plain" href="#schulte" data-nav="schulte">Таблица Шульте</a>
+<a class="plain" href="#journal" data-nav="journal">Журнал замеров</a>
+<a class="plain" href="#cheats" data-nav="cheats">Шпаргалки</a>
+  </nav>
+</aside>
+<main>
+
+<section class="view" id="start">
+  <header class="vhead">
+    <p class="eyebrow">Курс на 2 месяца, 30–45 минут в день</p>
+    <h1>Читать быстрее и понимать с первого прохода</h1>
+    <p class="lead">Программа из папки <code>program/</code> на одной странице: конспект к каждой неделе, задания по дням с полями для ответов и тренажёры с журналом замеров.</p>
+  </header>
+  <div class="card next" id="nextcard">
+    <p class="eyebrow">Следующий шаг</p>
+    <p id="next-text"></p>
+    <div class="row"><a class="btn" id="next-link" href="#week-01" style="text-decoration:none">Открыть</a></div>
+  </div>
+  <div class="card">
+    <h2>Три цели курса и что с ними можно сделать</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Чего вы хотите</th><th>Что получится</th><th>Где в курсе</th></tr></thead>
+      <tbody>
+        <tr><td><b>Читать быстрее</b></td><td>В полтора-два раза быстрее на обычных текстах при понимании не ниже 75–80%</td><td>Недели 1, 2, 4</td></tr>
+        <tr><td><b>Избавиться от проговаривания</b></td><td>Убрать артикуляцию и проговаривание каждого слова. Тихий внутренний голос на ключевых словах останется: без него падает понимание сложных текстов</td><td>Неделя 3</td></tr>
+        <tr><td><b>Схватывать смысл взглядом</b></td><td>Обзор текста за две минуты, просмотр за четверть времени, поиск факта за секунды. Работает за счёт структуры текста и ожиданий, а не ширины зрения</td><td>Недели 5, 6, 7</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Курс опирается на исследования движений глаз при чтении. Он не обещает тысячи слов в минуту с полным пониманием: такие результаты в проверках не подтверждаются. Зато прирост, который вы получите, будет измерен вашим же журналом.</p>
+  </div>
+  <div class="card">
+    <h2>Как заниматься</h2>
+    <ol class="rules">
+      <li><b>30–45 минут каждый день.</b> Навык моторный, как печать вслепую: регулярность важнее объёма.</li>
+      <li><b>Всегда две цифры.</b> Скорость и понимание. Рост скорости при падении понимания прогрессом не считается.</li>
+      <li><b>Сначала конспект недели, потом задания дня.</b> В конспекте объяснено, зачем каждое упражнение.</li>
+      <li><b>Тренажёр — разминка, книга — тренировка.</b> Большая часть каждого занятия проходит на обычной книге.</li>
+      <li><b>Неделя закрыта, когда закрыт её чек-лист.</b> Выпали из графика: повторите текущую неделю.</li>
+      <li><b>Замер раз в неделю в одинаковых условиях.</b> То же время дня, тот же тип текста.</li>
+    </ol>
+    <p class="hint">Ответы, отметки и журнал сохраняются в этом браузере на этом устройстве. Чтобы они оказались в папке курса, используйте «Экспорт ответов» в конце каждой недели и кнопку CSV в журнале замеров.</p>
+  </div>
+  <div class="card">
+    <h2>Что подготовить</h2>
+    <ul class="rules">
+      <li>Лёгкую книгу нон-фикшн на знакомую тему, 200–300 страниц. На ней пройдут тренировки первого месяца.</li>
+      <li>Карандаш или ручку с колпачком в роли указки и лист бумаги для «шторки».</li>
+      <li>10–15 отложенных статей и один сложный рабочий текст.</li>
+      <li>Одно и то же время дня и место без телефона под рукой.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Карта курса</h2>
+<h3>Месяц 1. Механика чтения: глаза, темп, внутренняя речь</h3><ol class="cmap">
+<li><a href="#week-01"><span class="cn">01</span><span class="ct"><b>Точка отсчёта и ведущая строка</b><span>стартовый замер, цель, диагностика привычек, чтение с указкой.</span></span><span class="cp" data-wcount="1"></span></a></li>
+<li><a href="#week-02"><span class="cn">02</span><span class="ct"><b>Глаза: меньше остановок, смысловые группы</b><span>чтение группами по 2–4 слова, работа с краями строки, тренажёр «Вспышка».</span></span><span class="cp" data-wcount="2"></span></a></li>
+<li><a href="#week-03"><span class="cn">03</span><span class="ct"><b>Внутренняя речь: приглушаем проговаривание</b><span>диагностика, отключение артикуляции, темп выше скорости речи, чтение по ключевым словам.</span></span><span class="cp" data-wcount="3"></span></a></li>
+<li><a href="#week-04"><span class="cn">04</span><span class="ct"><b>Темп и понимание</b><span>разгон, упражнение 3–2–1, пересказ как проверка, длинная дистанция, итоги месяца.</span></span><span class="cp" data-wcount="4"></span></a></li>
+</ol>
+<h3>Месяц 2. Смысл с одного прохода: обзор, просмотр, гибкая скорость</h3><ol class="cmap">
+<li><a href="#week-05"><span class="cn">05</span><span class="ct"><b>Обзор текста: сначала карта, потом чтение</b><span>обзор статьи и книги, первые фразы абзацев, вопросы к тексту, решение «читать или нет».</span></span><span class="cp" data-wcount="5"></span></a></li>
+<li><a href="#week-06"><span class="cn">06</span><span class="ct"><b>Просмотровое и поисковое чтение</b><span>поиск факта, вертикальный взгляд, просмотр по структуре, чтение в два прохода.</span></span><span class="cp" data-wcount="6"></span></a></li>
+<li><a href="#week-07"><span class="cn">07</span><span class="ct"><b>Гибкая скорость и сложные тексты</b><span>четыре передачи, переключение внутри текста, сложный текст в два прохода, вспоминание.</span></span><span class="cp" data-wcount="7"></span></a></li>
+<li><a href="#week-08"><span class="cn">08</span><span class="ct"><b>Закрепление и личная система чтения</b><span>книга за неделю, финальный замер, личный регламент чтения, итоги курса.</span></span><span class="cp" data-wcount="8"></span></a></li>
+</ol>
+  </div>
+  <div class="card">
+    <h2>Куда складывать домашние задания</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Что</th><th>Файл или папка</th><th>Когда</th></tr></thead>
+      <tbody>
+        <tr><td>Стартовый профиль, цель, привычки</td><td><code>homework/00-baseline.md</code></td><td>Неделя 1</td></tr>
+        <tr><td>Список текстов для курса</td><td><code>homework/01-reading-list.md</code></td><td>Неделя 1, пополнять</td></tr>
+        <tr><td>Ответы на задания недели</td><td><code>homework/weeks/week-NN-answers.md</code></td><td>Каждую неделю</td></tr>
+        <tr><td>Журнал замеров</td><td><code>templates/speed-log.csv</code></td><td>Каждую неделю</td></tr>
+        <tr><td>Итоги месяца</td><td><code>homework/reviews/</code></td><td>Недели 4 и 8</td></tr>
+        <tr><td>Личный регламент чтения</td><td><code>homework/02-reading-system.md</code></td><td>Неделя 8</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="view" id="week-01" data-week="1" hidden>
+<header class="vhead"><p class="eyebrow">Неделя 1 из 8</p><h1>Точка отсчёта и ведущая строка</h1>
+<dl class="meta">
+<div><dt>Цель</dt><dd>измерить исходную скорость и понимание, увидеть свои привычки и научиться читать с указкой.</dd></div>
+<div><dt>Результат</dt><dd>стартовый профиль (скорость, понимание, эффективная скорость), цель на 8 недель, список текстов для курса, привычка читать с указкой.</dd></div>
+<div><dt>Где сохранять результаты</dt><dd><code>homework/00-baseline.md</code>, <code>homework/01-reading-list.md</code>, <code>templates/speed-log.csv</code>.</dd></div>
+</dl>
+<div class="wbar"><div class="prog" aria-hidden="true"><i data-wprog="1"></i></div><span class="wcount" data-wcount="1"></span><span class="wtime">≈ 3 ч 55 мин за неделю</span></div>
+</header>
+<details class="konspekt" open><summary>Конспект недели: теория и примеры</summary><div class="kbody">
+<h4>Главная мысль недели</h4>
+<p>Скорость без понимания чтением не считается. Поэтому в курсе всегда две цифры: сколько слов в минуту и какая доля смысла осталась в голове. Их произведение и есть ваш настоящий результат.</p>
+<p class="formula"><b>Эффективная скорость</b> = слов в минуту × доля понимания</p>
+<div class="ex"><div class="ex-bad"><span class="ex-tag">Слабо</span><p>Разогнался до 500 слов в минуту. Пересказать могу треть: 500 × 0,35 = 175.</p></div><div class="ex-good"><span class="ex-tag">Сильнее</span><p>Читаю 320 слов в минуту и пересказываю почти всё: 320 × 0,85 = 272.</p></div></div>
+<h4>Что считать нормой и чего ждать от курса</h4>
+<p>Взрослый человек читает про себя на родном языке примерно 180–250 слов в минуту на русском тексте средней сложности. Реалистичный результат восьми недель: в полтора-два раза быстрее на обычных текстах при понимании не ниже 75–80%, плюс отдельный навык просмотра, когда за четверть времени вы берёте основное.</p>
+<p>Обещания «2000 слов в минуту с полным пониманием» исследования чтения не подтверждают: начиная примерно с 400–500 слов в минуту на незнакомом материале понимание падает. Это уже просмотр, и он тоже полезен, если выбирать его сознательно (недели 5 и 6).</p>
+<h4>Откуда берётся время</h4>
+<ul>
+<li><b>Остановки взгляда.</b> Глаз движется скачками и останавливается примерно на четверть секунды. Чем больше остановок на строку, тем медленнее.</li>
+<li><b>Возвраты.</b> Каждый седьмой-десятый скачок идёт назад. Часть возвратов нужна, часть — привычка перепроверять.</li>
+<li><b>Блуждание.</b> Взгляд ушёл со строки, мысль ушла из текста, абзац читается заново.</li>
+</ul>
+<h4>Указка</h4>
+<p>Палец, ручка или курсор ведут под строкой в ровном темпе, взгляд идёт чуть выше кончика. Указка задаёт ритм, не даёт взгляду блуждать и делает возврат осознанным действием: чтобы вернуться, надо передвинуть руку. Это самый простой приём курса и один из самых полезных.</p>
+<h4>Как делать замеры</h4>
+<p>Всегда в одно время дня, на тексте одного типа, в обычном состоянии. Стартовый замер читайте так, как читаете всегда: завышенная точка отсчёта только спрячет прогресс.</p>
+</div></details>
+<nav class="daynav" aria-label="Дни недели">
+<button type="button" data-goto="w1-day1">День 1</button>
+<button type="button" data-goto="w1-day2">День 2</button>
+<button type="button" data-goto="w1-day3">День 3</button>
+<button type="button" data-goto="w1-day4">День 4</button>
+<button type="button" data-goto="w1-day5">День 5</button>
+<button type="button" data-goto="w1-day6">День 6</button>
+<button type="button" data-goto="w1-day7">День 7</button>
+<button type="button" data-goto="w1-cl">Чек-лист</button></nav>
+<article class="day" id="w1-day1"><h2><span class="dnum">День 1</span>Стартовый замер<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d1-c1" data-k="w1-d1-c1"><span>1. Контрольный текст №1 (10 мин)</span></label><div class="task-body">
+<p>Откройте <a href="#speedtest">«Замер скорости»</a>, выберите «Контрольный текст №1» и прочитайте его в своём обычном темпе. Не ускоряйтесь. После текста ответьте на пять вопросов и сохраните результат в журнал.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d1-c2" data-k="w1-d1-c2"><span>2. Замер на своей книге (10 мин)</span></label><div class="task-body">
+<p>В том же тренажёре выберите режим «Бумажная или электронная книга». Читайте 5 минут как обычно, затем перескажите вслух пять главных мыслей и честно оцените понимание.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d1-c3" data-k="w1-d1-c3"><span>3. Стартовый профиль (15 мин)</span></label><div class="task-body">
+<p>Запишите обе пары цифр: скорость, понимание, эффективная скорость. Добавьте, какие тексты вы читаете чаще всего и где чтение даётся тяжелее.</p>
+<textarea class="ans" id="w1-d1-a1" data-k="w1-d1-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> две записи в разделе <a href="#journal">«Журнал замеров»</a> и заполненный <code>homework/00-baseline.md</code>.</p>
+</article>
+<article class="day" id="w1-day2"><h2><span class="dnum">День 2</span>Цель и список чтения<span class="dmin">30 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d2-c1" data-k="w1-d2-c1"><span>1. Цель на 8 недель (10 мин)</span></label><div class="task-body">
+<p>Сформулируйте цель цифрами. Образец: «С 210 до 350 слов в минуту на статьях и нон-фикшн при понимании не ниже 80%. Рабочую почту и документацию разбирать за полчаса в день вместо часа».</p>
+<textarea class="ans" id="w1-d2-a1" data-k="w1-d2-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d2-c2" data-k="w1-d2-c2"><span>2. Тексты для курса (15 мин)</span></label><div class="task-body">
+<p>Подберите материал заранее, чтобы не тратить на поиск время занятий:</p>
+<ul>
+<li>одна лёгкая книга нон-фикшн на знакомую тему, 200–300 страниц — на ней пройдут тренировки;</li>
+<li>10–15 статей по 5–10 минут чтения;</li>
+<li>один сложный текст по работе для недели 7;</li>
+<li>одна книга на неделю 8.</li>
+</ul>
+<p>Список:</p>
+<textarea class="ans" id="w1-d2-a2" data-k="w1-d2-a2" rows="3" placeholder="Ваш ответ" aria-label="Список"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d2-c3" data-k="w1-d2-c3"><span>3. Время и место (5 мин)</span></label><div class="task-body">
+<p>Выберите одно время дня на 30–40 минут. Телефон уберите в другую комнату или включите режим «Не беспокоить».</p>
+<textarea class="ans" id="w1-d2-a3" data-k="w1-d2-a3" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> цель в <code>homework/00-baseline.md</code>, список в <code>homework/01-reading-list.md</code>.</p>
+</article>
+<article class="day" id="w1-day3"><h2><span class="dnum">День 3</span>Диагностика привычек<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d3-c1" data-k="w1-d3-c1"><span>1. Счёт возвратов (10 мин)</span></label><div class="task-body">
+<p>Читайте книгу 10 минут. Каждый раз, когда взгляд возвращается назад, ставьте палочку на листе. Отдельно отмечайте крестиком моменты, когда мысль ушла из текста.</p>
+<p>Возвратов и отвлечений за 10 минут:</p>
+<textarea class="ans" id="w1-d3-a1" data-k="w1-d3-a1" rows="3" placeholder="Ваш ответ" aria-label="Возвратов и отвлечений за 10 минут"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d3-c2" data-k="w1-d3-c2"><span>2. Проверка проговаривания (10 мин)</span></label><div class="task-body">
+<p>Прочитайте страницу и понаблюдайте:</p>
+<ul>
+<li>шевелятся ли губы или язык;</li>
+<li>положите пальцы на горло: есть ли лёгкое напряжение или вибрация;</li>
+<li>слышите ли вы внутри каждое слово или только часть;</li>
+<li>совпадает ли темп чтения с темпом вашей речи.</li>
+</ul>
+<p>Что заметил:</p>
+<textarea class="ans" id="w1-d3-a2" data-k="w1-d3-a2" rows="3" placeholder="Ваш ответ" aria-label="Что заметил"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d3-c3" data-k="w1-d3-c3"><span>3. Чтение своей книги (15 мин)</span></label><div class="task-body">
+<p>Обычное чтение без приёмов. Просто отметьте, на какой минуте внимание начало уходить.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> раздел «Привычки» в <code>homework/00-baseline.md</code>.</p>
+</article>
+<article class="day" id="w1-day4"><h2><span class="dnum">День 4</span>Чтение с указкой<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d4-c1" data-k="w1-d4-c1"><span>1. Техника (5 мин)</span></label><div class="task-body">
+<p>Ведите пальцем или ручкой под строкой ровно, без остановок. Взгляд держите чуть выше кончика. В конце строки быстро переносите руку на начало следующей. Не возвращайтесь, даже если что-то упустили: дочитайте абзац.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d4-c2" data-k="w1-d4-c2"><span>2. Ровный темп (10 мин)</span></label><div class="task-body">
+<p>Откройте <a href="#pacer">«Ведущая строка»</a>, поставьте скорость на 10% выше базовой и группу в 2 слова. Два подхода по 4 минуты. Задача — привыкнуть к тому, что темп задаёт не голос, а подсветка.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d4-c3" data-k="w1-d4-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Читайте с указкой. Первые минуты она мешает и отвлекает, это проходит за два-три дня.</p>
+<p>Ощущения от указки:</p>
+<textarea class="ans" id="w1-d4-a1" data-k="w1-d4-a1" rows="3" placeholder="Ваш ответ" aria-label="Ощущения от указки"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> 20 минут чтения с указкой.</p>
+</article>
+<article class="day" id="w1-day5"><h2><span class="dnum">День 5</span>Возвраты под контроль<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d5-c1" data-k="w1-d5-c1"><span>1. Правило возврата (5 мин)</span></label><div class="task-body">
+<p>Возврат разрешён только как решение. Дочитали абзац, поняли, что смысл потерян, — перечитайте абзац целиком с указкой. Микровозвраты на слово или строку назад в этот день запрещены.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d5-c2" data-k="w1-d5-c2"><span>2. Шторка (10 мин)</span></label><div class="task-body">
+<p>Возьмите лист бумаги и закрывайте им уже прочитанные строки, сдвигая сверху вниз. Вернуться физически нельзя. Через несколько минут заметно, что смысл не теряется.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d5-c3" data-k="w1-d5-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>С указкой. Снова считайте возвраты палочками и сравните с числом из Дня 3.</p>
+<p>Возвратов за 10 минут: было / стало:</p>
+<textarea class="ans" id="w1-d5-a1" data-k="w1-d5-a1" rows="3" placeholder="Ваш ответ" aria-label="Возвратов за 10 минут: было / стало"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> число возвратов сократилось или вы понимаете, где они нужны.</p>
+</article>
+<article class="day" id="w1-day6"><h2><span class="dnum">День 6</span>Ритм<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d6-c1" data-k="w1-d6-c1"><span>1. Разминка (5 мин)</span></label><div class="task-body">
+<p>Три таблицы в тренажёре <a href="#schulte">«Таблица Шульте»</a>. Взгляд держите в центре, числа ищите боковым зрением. Это разминка внимания перед чтением, не более.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d6-c2" data-k="w1-d6-c2"><span>2. Темп плюс 20% (10 мин)</span></label><div class="task-body">
+<p><a href="#pacer">«Ведущая строка»</a>: скорость на 20% выше базовой, группа 2–3 слова. Два подхода по 4 минуты. После каждого перескажите прочитанное в двух предложениях.</p>
+<p>Пересказы:</p>
+<textarea class="ans" id="w1-d6-a1" data-k="w1-d6-a1" rows="3" placeholder="Ваш ответ" aria-label="Пересказы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d6-c3" data-k="w1-d6-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>С указкой, стараясь держать тот же темп, что и в тренажёре.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> два пересказа и 20 минут чтения в новом темпе.</p>
+</article>
+<article class="day" id="w1-day7"><h2><span class="dnum">День 7</span>Замер и итоги недели<span class="dmin">30 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d7-c1" data-k="w1-d7-c1"><span>1. Замер на своей книге (10 мин)</span></label><div class="task-body">
+<p><a href="#speedtest">«Замер скорости»</a>, режим «Бумажная или электронная книга», 5 минут с указкой. Условия те же, что в День 1.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d7-c2" data-k="w1-d7-c2"><span>2. Сравнение (10 мин)</span></label><div class="task-body">
+<p>Откройте раздел <a href="#journal">«Журнал замеров»</a> и сравните с первым днём. В первую неделю скорость может вырасти на 10–15% только за счёт указки и внимания. Если понимание упало ниже 70%, следующую неделю начинайте с прежней скорости.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w1-d7-c3" data-k="w1-d7-c3"><span>3. Итоги (10 мин)</span></label><div class="task-body">
+<p>Что далось тяжело и что удивило:</p>
+<textarea class="ans" id="w1-d7-a1" data-k="w1-d7-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+</article>
+<article class="day wchecklist" id="w1-cl"><h2><span class="dnum">Итог</span>Чек-лист недели 1</h2>
+<label class="chk"><input type="checkbox" id="w1-cl-c1" data-k="w1-cl-c1"><span>стартовый замер на контрольном тексте №1</span></label>
+<label class="chk"><input type="checkbox" id="w1-cl-c2" data-k="w1-cl-c2"><span>стартовый замер на своей книге</span></label>
+<label class="chk"><input type="checkbox" id="w1-cl-c3" data-k="w1-cl-c3"><span>цель цифрами и список текстов</span></label>
+<label class="chk"><input type="checkbox" id="w1-cl-c4" data-k="w1-cl-c4"><span>диагностика возвратов и проговаривания</span></label>
+<label class="chk"><input type="checkbox" id="w1-cl-c5" data-k="w1-cl-c5"><span>четыре дня чтения с указкой</span></label>
+<label class="chk"><input type="checkbox" id="w1-cl-c6" data-k="w1-cl-c6"><span>замер недели в журнале</span></label>
+<div class="export"><button type="button" class="btn" data-export="1">Экспорт ответов недели в Markdown</button><p class="hint">Соберёт задания, отметки и ваши ответы в один текст для <code>homework/weeks/week-01-answers.md</code>.</p><div class="exportbox" id="exp-1" hidden><textarea id="exp-ta-1" rows="10" readonly aria-label="Экспорт недели"></textarea><div class="row"><button type="button" class="btn" data-copy="exp-ta-1">Скопировать</button><button type="button" class="btn ghost filedl" data-dl="exp-ta-1" data-name="week-01-answers.md">Скачать .md</button></div></div></div>
+</article>
+<nav class="pager"><a href="#start">← Старт</a><a href="#week-02">Неделя 2 →</a></nav>
+</section>
+<section class="view" id="week-02" data-week="2" hidden>
+<header class="vhead"><p class="eyebrow">Неделя 2 из 8</p><h1>Глаза: меньше остановок, смысловые группы</h1>
+<dl class="meta">
+<div><dt>Цель</dt><dd>перейти от чтения слово за словом к чтению смысловыми группами и перестать тратить остановки взгляда на края строки.</dd></div>
+<div><dt>Результат</dt><dd>устойчивое чтение группами по 2–4 слова на лёгком тексте, три остановки на строку в узкой колонке, скорость на 10–20% выше базовой.</dd></div>
+<div><dt>Где сохранять результаты</dt><dd><code>homework/weeks/week-02-answers.md</code>.</dd></div>
+</dl>
+<div class="wbar"><div class="prog" aria-hidden="true"><i data-wprog="2"></i></div><span class="wcount" data-wcount="2"></span><span class="wtime">≈ 4 ч 00 мин за неделю</span></div>
+</header>
+<details class="konspekt" open><summary>Конспект недели: теория и примеры</summary><div class="kbody">
+<h4>Что глаз видит за одну остановку</h4>
+<p>Чётко различается немного: слово, на которое направлен взгляд, и ещё 7–8 знаков справа. Очертания и длину слов мозг улавливает дальше, примерно до 14–15 знаков. Слева захват совсем короткий, 3–4 знака.</p>
+<p>Из этого два честных вывода. Прочитать строку одним взглядом нельзя: это ограничение сетчатки, упражнениями оно почти не сдвигается. Но можно делать меньше остановок и ставить их удачнее — именно этим отличается опытный читатель.</p>
+<h4>Смысловая группа</h4>
+<div class="ex"><div class="ex-bad"><span class="ex-tag">Слово за словом</span><p>В / прошлом / году / мы / переписали / платёжный / сервис / с / нуля.</p></div><div class="ex-good"><span class="ex-tag">Группами</span><p>В прошлом году / мы переписали / платёжный сервис / с нуля.</p></div></div>
+<p>Девять остановок превращаются в четыре. Группа — это не «сколько влезло в глаз», а кусок смысла: предлог со своим словом, прилагательное с существительным, глагол с дополнением.</p>
+<h4>Края строки</h4>
+<p>Первую остановку ставьте не на первое слово, а на второе; последнюю — на предпоследнее. Крайние слова доберёт боковое зрение. На книжной строке это экономит одну-две остановки из восьми-десяти.</p>
+<h4>Узкая колонка</h4>
+<p>Строка в 40–50 знаков (телефон, газетная колонка, режим чтения в браузере) читается за две-три остановки. Если текст на экране растянут на всю ширину монитора, сузьте окно: длинная строка заставляет глаз делать лишнюю работу и чаще терять начало следующей.</p>
+<h4>Про «расширение поля зрения»</h4>
+<p>Таблицы Шульте и похожие упражнения хорошо собирают внимание перед занятием, но зону чёткого зрения не увеличивают. Растёт другое: скорость, с которой вы узнаёте знакомые слова и обороты. Тренажёр «Вспышка» работает именно с этим, а лучше всего этот навык растит объём прочитанного.</p>
+</div></details>
+<nav class="daynav" aria-label="Дни недели">
+<button type="button" data-goto="w2-day1">День 1</button>
+<button type="button" data-goto="w2-day2">День 2</button>
+<button type="button" data-goto="w2-day3">День 3</button>
+<button type="button" data-goto="w2-day4">День 4</button>
+<button type="button" data-goto="w2-day5">День 5</button>
+<button type="button" data-goto="w2-day6">День 6</button>
+<button type="button" data-goto="w2-day7">День 7</button>
+<button type="button" data-goto="w2-cl">Чек-лист</button></nav>
+<article class="day" id="w2-day1"><h2><span class="dnum">День 1</span>Смысловые группы на бумаге<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d1-c1" data-k="w2-d1-c1"><span>1. Разметка (10 мин)</span></label><div class="task-body">
+<p>Возьмите абзац на 120–150 слов. Карандашом расставьте косые черты между группами по 2–4 слова. Прочитайте по чертам три раза, каждый раз чуть быстрее.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d1-c2" data-k="w2-d1-c2"><span>2. Проверка (5 мин)</span></label><div class="task-body">
+<p>Выпишите три группы, которые получились неестественными, и переразбейте их. Обычно ошибка в том, что предлог оторван от своего слова.</p>
+<p>Примеры:</p>
+<textarea class="ans" id="w2-d1-a1" data-k="w2-d1-a1" rows="3" placeholder="Ваш ответ" aria-label="Примеры"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d1-c3" data-k="w2-d1-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>С указкой, но теперь указка не скользит, а делает 3–4 коротких касания на строку. Каждое касание — одна группа.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> размеченный абзац и первое чтение группами.</p>
+</article>
+<article class="day" id="w2-day2"><h2><span class="dnum">День 2</span>Вспышка<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d2-c1" data-k="w2-d2-c1"><span>1. Узнавание групп (10 мин)</span></label><div class="task-body">
+<p>Откройте <a href="#flash">«Вспышка»</a>. Начните с 2 слов и 400 мс. Три верных ответа подряд — тренажёр сам сократит показ. Когда дойдёте до 250 мс, переходите на 3 слова.</p>
+<p>Лучший результат: слов / мс:</p>
+<textarea class="ans" id="w2-d2-a1" data-k="w2-d2-a1" rows="3" placeholder="Ваш ответ" aria-label="Лучший результат: слов / мс"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d2-c2" data-k="w2-d2-c2"><span>2. Группы в темпе (5 мин)</span></label><div class="task-body">
+<p><a href="#pacer">«Ведущая строка»</a>: группа 3 слова, скорость на 15% выше базовой.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d2-c3" data-k="w2-d2-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Группами, с касаниями указки.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> результат «Вспышки» записан.</p>
+</article>
+<article class="day" id="w2-day3"><h2><span class="dnum">День 3</span>Края строки<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d3-c1" data-k="w2-d3-c1"><span>1. Поля (10 мин)</span></label><div class="task-body">
+<p>На странице бумажной книги проведите карандашом две лёгкие вертикальные линии в полутора сантиметрах от краёв текста. Читайте 10 минут, не выводя взгляд за линии.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d3-c2" data-k="w2-d3-c2"><span>2. Узкая колонка (10 мин)</span></label><div class="task-body">
+<p>Откройте статью на телефоне или сузьте окно браузера до 45–50 знаков в строке. Читайте в три остановки на строку: начало, середина, конец.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d3-c3" data-k="w2-d3-c3"><span>3. Чтение своей книги (15 мин)</span></label><div class="task-body">
+<p>С полями и группами.</p>
+<p>Что изменилось в ощущениях:</p>
+<textarea class="ans" id="w2-d3-a1" data-k="w2-d3-a1" rows="3" placeholder="Ваш ответ" aria-label="Что изменилось в ощущениях"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> чтение без остановок на крайних словах.</p>
+</article>
+<article class="day" id="w2-day4"><h2><span class="dnum">День 4</span>Три касания на строку<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d4-c1" data-k="w2-d4-c1"><span>1. Разминка (5 мин)</span></label><div class="task-body">
+<p>Три таблицы в тренажёре <a href="#schulte">«Таблица Шульте»</a>.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d4-c2" data-k="w2-d4-c2"><span>2. Вспышка (10 мин)</span></label><div class="task-body">
+<p><a href="#flash">«Вспышка»</a>: 3–4 слова, начните с 400 мс.</p>
+<p>Лучший результат: слов / мс:</p>
+<textarea class="ans" id="w2-d4-a1" data-k="w2-d4-a1" rows="3" placeholder="Ваш ответ" aria-label="Лучший результат: слов / мс"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d4-c3" data-k="w2-d4-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Указка делает ровно три касания на строку в ровном ритме, как метроном. Если смысл теряется, замедлите ритм, но не возвращайтесь к скольжению.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> 20 минут чтения в три касания.</p>
+</article>
+<article class="day" id="w2-day5"><h2><span class="dnum">День 5</span>Группы на скорости<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d5-c1" data-k="w2-d5-c1"><span>1. Три подхода (15 мин)</span></label><div class="task-body">
+<p><a href="#pacer">«Ведущая строка»</a>: группа 3–4 слова, скорость на 25% выше базовой. Три подхода по 4 минуты. После каждого — пересказ в двух предложениях. Если пересказ не получается два раза подряд, снизьте скорость на 10%.</p>
+<p>Пересказы и скорость, на которой смысл держится:</p>
+<textarea class="ans" id="w2-d5-a1" data-k="w2-d5-a1" rows="3" placeholder="Ваш ответ" aria-label="Пересказы и скорость, на которой смысл держится"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d5-c2" data-k="w2-d5-c2"><span>2. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Группами, в темпе последнего удачного подхода.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> найдена скорость, на которой группы читаются с пониманием.</p>
+</article>
+<article class="day" id="w2-day6"><h2><span class="dnum">День 6</span>Перенос на экран<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d6-c1" data-k="w2-d6-c1"><span>1. Настройка (5 мин)</span></label><div class="task-body">
+<p>Для чтения с экрана включите режим чтения в браузере, выставьте ширину 60–70 знаков и удобный размер шрифта. Указкой служит курсор мыши.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d6-c2" data-k="w2-d6-c2"><span>2. Две статьи (30 мин)</span></label><div class="task-body">
+<p>Прочитайте две статьи из своего списка группами. После каждой запишите суть в двух предложениях, не заглядывая в текст.</p>
+<p>Суть статей:</p>
+<textarea class="ans" id="w2-d6-a1" data-k="w2-d6-a1" rows="3" placeholder="Ваш ответ" aria-label="Суть статей"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> две статьи прочитаны группами с экрана.</p>
+</article>
+<article class="day" id="w2-day7"><h2><span class="dnum">День 7</span>Замер и итоги недели<span class="dmin">30 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d7-c1" data-k="w2-d7-c1"><span>1. Контрольный текст №2 (10 мин)</span></label><div class="task-body">
+<p><a href="#speedtest">«Замер скорости»</a>, «Контрольный текст №2». Читайте так, как научились за неделю, но без гонки.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d7-c2" data-k="w2-d7-c2"><span>2. Замер на своей книге (10 мин)</span></label><div class="task-body">
+<p>5 минут, режим «Бумажная или электронная книга».</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w2-d7-c3" data-k="w2-d7-c3"><span>3. Итоги (10 мин)</span></label><div class="task-body">
+<p>Сравните эффективную скорость с первой неделей. Что далось тяжело:</p>
+<textarea class="ans" id="w2-d7-a1" data-k="w2-d7-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+</article>
+<article class="day wchecklist" id="w2-cl"><h2><span class="dnum">Итог</span>Чек-лист недели 2</h2>
+<label class="chk"><input type="checkbox" id="w2-cl-c1" data-k="w2-cl-c1"><span>абзац размечен на смысловые группы</span></label>
+<label class="chk"><input type="checkbox" id="w2-cl-c2" data-k="w2-cl-c2"><span>«Вспышка»: 3 слова за 300 мс или быстрее</span></label>
+<label class="chk"><input type="checkbox" id="w2-cl-c3" data-k="w2-cl-c3"><span>чтение с полями и в узкой колонке</span></label>
+<label class="chk"><input type="checkbox" id="w2-cl-c4" data-k="w2-cl-c4"><span>три подхода в «Ведущей строке» с пересказом</span></label>
+<label class="chk"><input type="checkbox" id="w2-cl-c5" data-k="w2-cl-c5"><span>две статьи с экрана</span></label>
+<label class="chk"><input type="checkbox" id="w2-cl-c6" data-k="w2-cl-c6"><span>контрольный текст №2 и замер на книге</span></label>
+<div class="export"><button type="button" class="btn" data-export="2">Экспорт ответов недели в Markdown</button><p class="hint">Соберёт задания, отметки и ваши ответы в один текст для <code>homework/weeks/week-02-answers.md</code>.</p><div class="exportbox" id="exp-2" hidden><textarea id="exp-ta-2" rows="10" readonly aria-label="Экспорт недели"></textarea><div class="row"><button type="button" class="btn" data-copy="exp-ta-2">Скопировать</button><button type="button" class="btn ghost filedl" data-dl="exp-ta-2" data-name="week-02-answers.md">Скачать .md</button></div></div></div>
+</article>
+<nav class="pager"><a href="#week-01">← Неделя 1</a><a href="#week-03">Неделя 3 →</a></nav>
+</section>
+<section class="view" id="week-03" data-week="3" hidden>
+<header class="vhead"><p class="eyebrow">Неделя 3 из 8</p><h1>Внутренняя речь: приглушаем проговаривание</h1>
+<dl class="meta">
+<div><dt>Цель</dt><dd>перейти от проговаривания каждого слова к тихому внутреннему голосу, который звучит только на ключевых словах, и не потерять при этом понимание.</dd></div>
+<div><dt>Результат</dt><dd>вы знаете свой тип проговаривания, читаете лёгкий текст на 30% быстрее базовой скорости и понимаете, когда голос стоит включать намеренно.</dd></div>
+<div><dt>Где сохранять результаты</dt><dd><code>homework/weeks/week-03-answers.md</code>.</dd></div>
+</dl>
+<div class="wbar"><div class="prog" aria-hidden="true"><i data-wprog="3"></i></div><span class="wcount" data-wcount="3"></span><span class="wtime">≈ 4 ч 00 мин за неделю</span></div>
+</header>
+<details class="konspekt" open><summary>Конспект недели: теория и примеры</summary><div class="kbody">
+<h4>Честно о проговаривании</h4>
+<p>Полностью выключить внутреннюю речь нельзя, и стремиться к этому не нужно. В экспериментах, где её блокировали, понимание сложных текстов падало: внутренний голос удерживает фразу в рабочей памяти, пока вы собираете её смысл. Даже очень быстрые читатели слышат текст, просто слабее и не целиком.</p>
+<p>Мешает не голос сам по себе, а три привычки:</p>
+<ol>
+<li><b>Артикуляция.</b> Губы, язык и гортань слегка двигаются, как при шёпоте. Это механика, она убирается за несколько дней.</li>
+<li><b>Каждое слово в темпе речи.</b> Вслух мы говорим 120–160 слов в минуту. Если внутри звучит каждое слово, чтение упирается в потолок около 200–250.</li>
+<li><b>Дослушивание служебных слов.</b> Предлоги, союзы и связки смысла почти не несут, но время занимают.</li>
+</ol>
+<h4>Три ступени недели</h4>
+<p class="formula">Убрать механику → обогнать голос → слышать только ключевые слова</p>
+<div class="ex"><div class="ex-bad"><span class="ex-tag">Было</span><p>«В-прошлом-году-мы-переписали-платёжный-сервис-с-нуля». Девять внутренних слов.</p></div><div class="ex-good"><span class="ex-tag">Стало</span><p>«Прошлый год… переписали… платёжный сервис… с нуля». Четыре смысловых удара, остальное глаз взял молча.</p></div></div>
+<h4>Инструменты</h4>
+<ul>
+<li><b>Занять артикуляцию:</b> прижать язык к нёбу, слегка зажать зубами карандаш.</li>
+<li><b>Темп выше речи:</b> «Ведущая строка» и «Поток слов» на скорости, за которой голос не успевает.</li>
+<li><b>Заглушка:</b> ритмично постукивать пальцем или шёпотом считать «раз-два-три-четыре» во время чтения. Это упражнение на 3–5 минут на лёгком тексте. Понимание в эти минуты падает, и это нормально: цель — почувствовать, что смысл можно брать без озвучки.</li>
+</ul>
+<h4>Когда голос нужен</h4>
+<p>Договор, формула, определение, незнакомый термин, код, стихи, текст на неродном языке. Здесь проговаривание — рабочий инструмент. Навык в том, чтобы включать его по решению, а не по привычке.</p>
+</div></details>
+<nav class="daynav" aria-label="Дни недели">
+<button type="button" data-goto="w3-day1">День 1</button>
+<button type="button" data-goto="w3-day2">День 2</button>
+<button type="button" data-goto="w3-day3">День 3</button>
+<button type="button" data-goto="w3-day4">День 4</button>
+<button type="button" data-goto="w3-day5">День 5</button>
+<button type="button" data-goto="w3-day6">День 6</button>
+<button type="button" data-goto="w3-day7">День 7</button>
+<button type="button" data-goto="w3-cl">Чек-лист</button></nav>
+<article class="day" id="w3-day1"><h2><span class="dnum">День 1</span>Диагностика и механика<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d1-c1" data-k="w3-d1-c1"><span>1. Повторная проверка (5 мин)</span></label><div class="task-body">
+<p>Вернитесь к записям Дня 3 первой недели. Прочитайте страницу и проверьте снова: губы, язык, горло, темп.</p>
+<p>Мой тип: артикуляция / каждое слово / только часть слов:</p>
+<textarea class="ans" id="w3-d1-a1" data-k="w3-d1-a1" rows="3" placeholder="Ваш ответ" aria-label="Мой тип: артикуляция / каждое слово / только часть слов"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d1-c2" data-k="w3-d1-c2"><span>2. Без артикуляции (10 мин)</span></label><div class="task-body">
+<p>Читайте 10 минут, прижав кончик языка к нёбу или слегка зажав зубами карандаш. Сначала чтение кажется глухим, потом становится легче.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d1-c3" data-k="w3-d1-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>С указкой и группами. Если ловите движение губ или языка, возвращайте язык к нёбу.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> вы знаете, что именно у вас проговаривается.</p>
+</article>
+<article class="day" id="w3-day2"><h2><span class="dnum">День 2</span>Обогнать голос<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d2-c1" data-k="w3-d2-c1"><span>1. Выше потолка (10 мин)</span></label><div class="task-body">
+<p><a href="#pacer">«Ведущая строка»</a>: группа 3 слова, скорость на 40–50% выше базовой. Три подхода по 3 минуты. Понимать всё не нужно. Задача — заметить момент, когда голос перестаёт успевать и замолкает.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d2-c2" data-k="w3-d2-c2"><span>2. Спуск (5 мин)</span></label><div class="task-body">
+<p>Сразу после этого поставьте скорость на 20% выше базовой и читайте 5 минут. Обычно этот темп теперь кажется спокойным.</p>
+<p>Что происходило с внутренним голосом:</p>
+<textarea class="ans" id="w3-d2-a1" data-k="w3-d2-a1" rows="3" placeholder="Ваш ответ" aria-label="Что происходило с внутренним голосом"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d2-c3" data-k="w3-d2-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>В темпе «спуска», с указкой.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> вы хотя бы раз почувствовали чтение, при котором голос отстаёт.</p>
+</article>
+<article class="day" id="w3-day3"><h2><span class="dnum">День 3</span>Ключевые слова<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d3-c1" data-k="w3-d3-c1"><span>1. Разметка (10 мин)</span></label><div class="task-body">
+<p>В абзаце на 150 слов подчеркните слова, без которых смысл рассыпается: существительные, глаголы, числа, отрицания. Обычно это 40–50% текста. Прочитайте только подчёркнутое. Смысл на месте?</p>
+<p>Доля подчёркнутых слов и вывод:</p>
+<textarea class="ans" id="w3-d3-a1" data-k="w3-d3-a1" rows="3" placeholder="Ваш ответ" aria-label="Доля подчёркнутых слов и вывод"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d3-c2" data-k="w3-d3-c2"><span>2. Чтение ударами (5 мин)</span></label><div class="task-body">
+<p>Перечитайте абзац целиком: глаз проходит все слова, внутри звучат только подчёркнутые.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d3-c3" data-k="w3-d3-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Читайте, позволяя голосу звучать только на главных словах группы.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> размеченный абзац и опыт чтения по ключевым словам.</p>
+</article>
+<article class="day" id="w3-day4"><h2><span class="dnum">День 4</span>Заглушка<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d4-c1" data-k="w3-d4-c1"><span>1. Три подхода (15 мин)</span></label><div class="task-body">
+<p>Возьмите лёгкий текст. Читайте 3 минуты, ритмично постукивая пальцем по столу или шёпотом считая «раз-два-три-четыре». После каждого подхода — пересказ. Не используйте этот приём на важных текстах: это упражнение, а не способ читать.</p>
+<p>Сколько удалось пересказать в каждом подходе:</p>
+<textarea class="ans" id="w3-d4-a1" data-k="w3-d4-a1" rows="3" placeholder="Ваш ответ" aria-label="Сколько удалось пересказать в каждом подходе"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d4-c2" data-k="w3-d4-c2"><span>2. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Без заглушки, с указкой. Прислушайтесь, стал ли голос тише.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> три подхода с заглушкой и наблюдение за голосом.</p>
+</article>
+<article class="day" id="w3-day5"><h2><span class="dnum">День 5</span>Поток слов<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d5-c1" data-k="w3-d5-c1"><span>1. Поток (10 мин)</span></label><div class="task-body">
+<p><a href="#rsvp">«Поток слов»</a>: 2 слова, 300 слов в минуту. Три подхода по 3 минуты, каждый раз прибавляя 50. Слова появляются быстрее, чем их можно проговорить. Это тренировка восприятия, для обычного чтения такой способ не годится: вернуться к непонятному месту нельзя.</p>
+<p>Скорость, на которой смысл ещё держится:</p>
+<textarea class="ans" id="w3-d5-a1" data-k="w3-d5-a1" rows="3" placeholder="Ваш ответ" aria-label="Скорость, на которой смысл ещё держится"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d5-c2" data-k="w3-d5-c2"><span>2. Вспышка (5 мин)</span></label><div class="task-body">
+<p><a href="#flash">«Вспышка»</a>: 3–4 слова. Запрещено шептать увиденное перед вводом.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d5-c3" data-k="w3-d5-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>С указкой.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> найден свой предел в «Потоке слов».</p>
+</article>
+<article class="day" id="w3-day6"><h2><span class="dnum">День 6</span>Сборка<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d6-c1" data-k="w3-d6-c1"><span>1. Длинный отрезок (25 мин)</span></label><div class="task-body">
+<p>Читайте книгу 25 минут: указка, группы, голос только на ключевых словах. Каждые 5 минут останавливайтесь и одной фразой говорите, о чём были эти страницы.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d6-c2" data-k="w3-d6-c2"><span>2. Наблюдения (10 мин)</span></label><div class="task-body">
+<p>Запишите, в какие моменты полное проговаривание возвращается: усталость, сложное место, скучный текст, шум вокруг.</p>
+<textarea class="ans" id="w3-d6-a1" data-k="w3-d6-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> список ситуаций, в которых голос возвращается.</p>
+</article>
+<article class="day" id="w3-day7"><h2><span class="dnum">День 7</span>Замер и итоги недели<span class="dmin">30 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d7-c1" data-k="w3-d7-c1"><span>1. Замер на своей книге (10 мин)</span></label><div class="task-body">
+<p><a href="#speedtest">«Замер скорости»</a>, 5 минут. Сравнивайте эффективную скорость, а не просто слова в минуту.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d7-c2" data-k="w3-d7-c2"><span>2. Проверка честности (10 мин)</span></label><div class="task-body">
+<p>Если скорость выросла, а понимание упало ниже 70%, вы перегнали себя. Отметьте в журнале скорость, на которой понимание было не ниже 80%, — это ваша рабочая скорость на следующую неделю.</p>
+<p>Рабочая скорость:</p>
+<textarea class="ans" id="w3-d7-a1" data-k="w3-d7-a1" rows="3" placeholder="Ваш ответ" aria-label="Рабочая скорость"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w3-d7-c3" data-k="w3-d7-c3"><span>3. Итоги (10 мин)</span></label><div class="task-body">
+<p>Что далось тяжело:</p>
+<textarea class="ans" id="w3-d7-a2" data-k="w3-d7-a2" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+</article>
+<article class="day wchecklist" id="w3-cl"><h2><span class="dnum">Итог</span>Чек-лист недели 3</h2>
+<label class="chk"><input type="checkbox" id="w3-cl-c1" data-k="w3-cl-c1"><span>определён тип проговаривания</span></label>
+<label class="chk"><input type="checkbox" id="w3-cl-c2" data-k="w3-cl-c2"><span>10 минут чтения без артикуляции</span></label>
+<label class="chk"><input type="checkbox" id="w3-cl-c3" data-k="w3-cl-c3"><span>подходы на скорости выше голоса</span></label>
+<label class="chk"><input type="checkbox" id="w3-cl-c4" data-k="w3-cl-c4"><span>абзац размечен по ключевым словам</span></label>
+<label class="chk"><input type="checkbox" id="w3-cl-c5" data-k="w3-cl-c5"><span>три подхода с заглушкой</span></label>
+<label class="chk"><input type="checkbox" id="w3-cl-c6" data-k="w3-cl-c6"><span>«Поток слов» на 350+ слов в минуту</span></label>
+<label class="chk"><input type="checkbox" id="w3-cl-c7" data-k="w3-cl-c7"><span>замер недели и рабочая скорость</span></label>
+<div class="export"><button type="button" class="btn" data-export="3">Экспорт ответов недели в Markdown</button><p class="hint">Соберёт задания, отметки и ваши ответы в один текст для <code>homework/weeks/week-03-answers.md</code>.</p><div class="exportbox" id="exp-3" hidden><textarea id="exp-ta-3" rows="10" readonly aria-label="Экспорт недели"></textarea><div class="row"><button type="button" class="btn" data-copy="exp-ta-3">Скопировать</button><button type="button" class="btn ghost filedl" data-dl="exp-ta-3" data-name="week-03-answers.md">Скачать .md</button></div></div></div>
+</article>
+<nav class="pager"><a href="#week-02">← Неделя 2</a><a href="#week-04">Неделя 4 →</a></nav>
+</section>
+<section class="view" id="week-04" data-week="4" hidden>
+<header class="vhead"><p class="eyebrow">Неделя 4 из 8</p><h1>Темп и понимание</h1>
+<dl class="meta">
+<div><dt>Цель</dt><dd>сделать новую скорость привычной и научиться проверять, что смысл не теряется.</dd></div>
+<div><dt>Результат</dt><dd>рабочая скорость на лёгких текстах на 30–50% выше базовой при понимании не ниже 75%, заполненные итоги месяца.</dd></div>
+<div><dt>Где сохранять результаты</dt><dd><code>homework/weeks/week-04-answers.md</code>, <code>homework/reviews/month-01-review.md</code>.</dd></div>
+</dl>
+<div class="wbar"><div class="prog" aria-hidden="true"><i data-wprog="4"></i></div><span class="wcount" data-wcount="4"></span><span class="wtime">≈ 4 ч 20 мин за неделю</span></div>
+</header>
+<details class="konspekt" open><summary>Конспект недели: теория и примеры</summary><div class="kbody">
+<h4>Разгон</h4>
+<p>После трассы шестьдесят километров в час кажутся скоростью пешехода. С чтением так же: минута на заведомо слишком высокой скорости сдвигает ощущение нормы.</p>
+<p class="formula">1 минута на 150% → 3 минуты на 120% → обычное чтение</p>
+<p>На 150% вы ловите обрывки, и это ожидаемо. Работает следующий отрезок: 120% после этого воспринимаются спокойно.</p>
+<h4>Упражнение 3–2–1</h4>
+<ol>
+<li>Читайте 3 минуты и отметьте место, до которого дошли.</li>
+<li>Вернитесь в начало и дойдите до той же отметки за 2 минуты.</li>
+<li>Ещё раз, за 1 минуту.</li>
+<li>Теперь 3 минуты нового текста. Сравните, сколько прочитали.</li>
+</ol>
+<p>Повторное чтение знакомого текста даёт глазу опыт высокой скорости без потери смысла.</p>
+<h4>Как проверять понимание</h4>
+<div class="ex"><div class="ex-bad"><span class="ex-tag">Не проверка</span><p>«Вроде всё понятно». Ощущение понятности возникает от знакомых слов, а не от усвоенного смысла.</p></div><div class="ex-good"><span class="ex-tag">Проверка</span><p>Закрыть текст и сказать три предложения: о чём он, что автор утверждает, чем это подтверждает.</p></div></div>
+<p>Если три предложения не складываются, скорость была выше понимания. Снизьте её на 10–15% и повторите.</p>
+<h4>Длинная дистанция</h4>
+<p>На пяти минутах замера держится почти любая скорость. Настоящая проверка — 30 минут подряд. Обычно темп проседает после 20–25 минут; короткий перерыв с взглядом вдаль возвращает его лучше, чем усилие воли.</p>
+</div></details>
+<nav class="daynav" aria-label="Дни недели">
+<button type="button" data-goto="w4-day1">День 1</button>
+<button type="button" data-goto="w4-day2">День 2</button>
+<button type="button" data-goto="w4-day3">День 3</button>
+<button type="button" data-goto="w4-day4">День 4</button>
+<button type="button" data-goto="w4-day5">День 5</button>
+<button type="button" data-goto="w4-day6">День 6</button>
+<button type="button" data-goto="w4-day7">День 7</button>
+<button type="button" data-goto="w4-cl">Чек-лист</button></nav>
+<article class="day" id="w4-day1"><h2><span class="dnum">День 1</span>Разгон<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d1-c1" data-k="w4-d1-c1"><span>1. Три цикла (15 мин)</span></label><div class="task-body">
+<p><a href="#pacer">«Ведущая строка»</a>: 1 минута на 150% рабочей скорости, затем 3 минуты на 120%. Повторите три раза. После каждого цикла — одна фраза о прочитанном.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d1-c2" data-k="w4-d1-c2"><span>2. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>С указкой, в темпе второго отрезка.</p>
+<p>Какая скорость ощущается комфортной:</p>
+<textarea class="ans" id="w4-d1-a1" data-k="w4-d1-a1" rows="3" placeholder="Ваш ответ" aria-label="Какая скорость ощущается комфортной"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> три цикла разгона.</p>
+</article>
+<article class="day" id="w4-day2"><h2><span class="dnum">День 2</span>Упражнение 3–2–1<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d2-c1" data-k="w4-d2-c1"><span>1. На своей книге (15 мин)</span></label><div class="task-body">
+<p>Выполните 3–2–1 по схеме из конспекта. Посчитайте слова в первом и последнем трёхминутном отрезке: слов в строке × число строк.</p>
+<p>Слов за 3 минуты: до / после:</p>
+<textarea class="ans" id="w4-d2-a1" data-k="w4-d2-a1" rows="3" placeholder="Ваш ответ" aria-label="Слов за 3 минуты: до / после"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d2-c2" data-k="w4-d2-c2"><span>2. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Продолжайте с того же места.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> две цифры для сравнения.</p>
+</article>
+<article class="day" id="w4-day3"><h2><span class="dnum">День 3</span>Пересказ как проверка<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d3-c1" data-k="w4-d3-c1"><span>1. Три отрезка (30 мин)</span></label><div class="task-body">
+<p>Прочитайте три статьи или три отрезка книги по 5–7 минут. После каждого закройте текст и запишите три предложения: о чём, что утверждает автор, чем подтверждает. Добавьте один вопрос, который задали бы автору.</p>
+<p>Пересказы и вопросы:</p>
+<textarea class="ans" id="w4-d3-a1" data-k="w4-d3-a1" rows="3" placeholder="Ваш ответ" aria-label="Пересказы и вопросы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d3-c2" data-k="w4-d3-c2"><span>2. Вывод (5 мин)</span></label><div class="task-body">
+<p>На каком отрезке пересказ дался труднее и почему: скорость, усталость, незнакомая тема?</p>
+<textarea class="ans" id="w4-d3-a2" data-k="w4-d3-a2" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> три письменных пересказа.</p>
+</article>
+<article class="day" id="w4-day4"><h2><span class="dnum">День 4</span>Длинная дистанция<span class="dmin">40 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d4-c1" data-k="w4-d4-c1"><span>1. 30 минут подряд (30 мин)</span></label><div class="task-body">
+<p>Читайте книгу с указкой 30 минут без перерыва. Каждые 10 минут ставьте на полях отметку.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d4-c2" data-k="w4-d4-c2"><span>2. Подсчёт (10 мин)</span></label><div class="task-body">
+<p>Посчитайте страницы в каждом из трёх отрезков. Проседает ли темп и на какой минуте?</p>
+<p>Страниц по отрезкам:</p>
+<textarea class="ans" id="w4-d4-a1" data-k="w4-d4-a1" rows="3" placeholder="Ваш ответ" aria-label="Страниц по отрезкам"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> вы знаете, сколько минут держите темп.</p>
+</article>
+<article class="day" id="w4-day5"><h2><span class="dnum">День 5</span>Разгон и вспышка<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d5-c1" data-k="w4-d5-c1"><span>1. Разминка (5 мин)</span></label><div class="task-body">
+<p>Две таблицы в тренажёре <a href="#schulte">«Таблица Шульте»</a>.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d5-c2" data-k="w4-d5-c2"><span>2. Вспышка (5 мин)</span></label><div class="task-body">
+<p><a href="#flash">«Вспышка»</a>: 4–5 слов.</p>
+<p>Лучший результат: слов / мс:</p>
+<textarea class="ans" id="w4-d5-a1" data-k="w4-d5-a1" rows="3" placeholder="Ваш ответ" aria-label="Лучший результат: слов / мс"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d5-c3" data-k="w4-d5-c3"><span>3. Разгон (5 мин)</span></label><div class="task-body">
+<p>Один цикл в тренажёре <a href="#pacer">«Ведущая строка»</a>: минута на 150%, три на 120%.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d5-c4" data-k="w4-d5-c4"><span>4. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>С указкой.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> результат «Вспышки» на 4–5 словах.</p>
+</article>
+<article class="day" id="w4-day6"><h2><span class="dnum">День 6</span>Без костылей<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d6-c1" data-k="w4-d6-c1"><span>1. Чтение без указки (25 мин)</span></label><div class="task-body">
+<p>Читайте 25 минут без указки, тренажёров и разметки. Держатся ли группы и темп? Возвращается ли взгляд?</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d6-c2" data-k="w4-d6-c2"><span>2. Наблюдения (10 мин)</span></label><div class="task-body">
+<p>Что сохранилось без указки, а что рассыпалось. Указка — не костыль на всю жизнь, но возвращаться к ней стоит всякий раз, когда внимание плывёт.</p>
+<textarea class="ans" id="w4-d6-a1" data-k="w4-d6-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> понимание, какие привычки уже закрепились.</p>
+</article>
+<article class="day" id="w4-day7"><h2><span class="dnum">День 7</span>Контрольный замер и итоги месяца<span class="dmin">45 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d7-c1" data-k="w4-d7-c1"><span>1. Контрольный текст №3 (10 мин)</span></label><div class="task-body">
+<p><a href="#speedtest">«Замер скорости»</a>, «Контрольный текст №3».</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d7-c2" data-k="w4-d7-c2"><span>2. Замер на своей книге (10 мин)</span></label><div class="task-body">
+<p>5 минут, те же условия, что в День 1 первой недели.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w4-d7-c3" data-k="w4-d7-c3"><span>3. Итоги месяца (25 мин)</span></label><div class="task-body">
+<p>Заполните <code>homework/reviews/month-01-review.md</code>: цифры на старте и сейчас, что сработало, что нет, что меняете во втором месяце.</p>
+<p>Главный вывод месяца:</p>
+<textarea class="ans" id="w4-d7-a1" data-k="w4-d7-a1" rows="3" placeholder="Ваш ответ" aria-label="Главный вывод месяца"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> заполненный файл <code>homework/reviews/month-01-review.md</code>.</p>
+</article>
+<article class="day wchecklist" id="w4-cl"><h2><span class="dnum">Итог</span>Чек-лист недели 4</h2>
+<label class="chk"><input type="checkbox" id="w4-cl-c1" data-k="w4-cl-c1"><span>три цикла разгона</span></label>
+<label class="chk"><input type="checkbox" id="w4-cl-c2" data-k="w4-cl-c2"><span>упражнение 3–2–1 с цифрами</span></label>
+<label class="chk"><input type="checkbox" id="w4-cl-c3" data-k="w4-cl-c3"><span>три письменных пересказа</span></label>
+<label class="chk"><input type="checkbox" id="w4-cl-c4" data-k="w4-cl-c4"><span>30 минут чтения подряд</span></label>
+<label class="chk"><input type="checkbox" id="w4-cl-c5" data-k="w4-cl-c5"><span>день чтения без указки</span></label>
+<label class="chk"><input type="checkbox" id="w4-cl-c6" data-k="w4-cl-c6"><span>контрольный текст №3 и замер на книге</span></label>
+<label class="chk"><input type="checkbox" id="w4-cl-c7" data-k="w4-cl-c7"><span>итоги месяца 1</span></label>
+<div class="export"><button type="button" class="btn" data-export="4">Экспорт ответов недели в Markdown</button><p class="hint">Соберёт задания, отметки и ваши ответы в один текст для <code>homework/weeks/week-04-answers.md</code>.</p><div class="exportbox" id="exp-4" hidden><textarea id="exp-ta-4" rows="10" readonly aria-label="Экспорт недели"></textarea><div class="row"><button type="button" class="btn" data-copy="exp-ta-4">Скопировать</button><button type="button" class="btn ghost filedl" data-dl="exp-ta-4" data-name="week-04-answers.md">Скачать .md</button></div></div></div>
+</article>
+<nav class="pager"><a href="#week-03">← Неделя 3</a><a href="#week-05">Неделя 5 →</a></nav>
+</section>
+<section class="view" id="week-05" data-week="5" hidden>
+<header class="vhead"><p class="eyebrow">Неделя 5 из 8</p><h1>Обзор текста: сначала карта, потом чтение</h1>
+<dl class="meta">
+<div><dt>Цель</dt><dd>до начала чтения понимать, о чём текст, как он устроен и что в нём нужно именно вам.</dd></div>
+<div><dt>Результат</dt><dd>привычка тратить 2–5 минут на обзор перед любой статьёй и главой, умение формулировать вопросы к тексту и отказываться от ненужного чтения.</dd></div>
+<div><dt>Где сохранять результаты</dt><dd><code>homework/weeks/week-05-answers.md</code>.</dd></div>
+</dl>
+<div class="wbar"><div class="prog" aria-hidden="true"><i data-wprog="5"></i></div><span class="wcount" data-wcount="5"></span><span class="wtime">≈ 4 ч 00 мин за неделю</span></div>
+</header>
+<details class="konspekt" open><summary>Конспект недели: теория и примеры</summary><div class="kbody">
+<h4>Главная мысль недели</h4>
+<p>«Распознавать смысл взглядом» — это свойство не глаз, а ожиданий. Мозг мгновенно узнаёт то, что готов увидеть. Знакомая тема читается быстрее незнакомой по той же причине: большая часть текста подтверждает то, что вы уже предполагали. Обзор создаёт такие ожидания за пару минут.</p>
+<h4>Обзор статьи за две минуты</h4>
+<ol>
+<li>Заголовок и подзаголовки.</li>
+<li>Первый абзац целиком.</li>
+<li>Первая фраза каждого следующего абзаца.</li>
+<li>Всё, что выделено: списки, схемы, цифры, жирный шрифт.</li>
+<li>Последний абзац целиком.</li>
+</ol>
+<h4>Обзор книги за десять минут</h4>
+<p>Оглавление, введение, заключение, выводы в конце глав, если они есть. После этого вы должны уметь сказать, какую мысль книга доказывает и какие главы вам нужны.</p>
+<h4>Вопросы к тексту</h4>
+<div class="ex"><div class="ex-bad"><span class="ex-tag">Слабо</span><p>Сажусь читать статью про очереди сообщений, потому что её советовали.</p></div><div class="ex-good"><span class="ex-tag">Сильнее</span><p>Хочу узнать: чем автор заменил повторную доставку и какой ценой. Остальное просматриваю.</p></div></div>
+<p>Два-три вопроса превращают чтение в поиск. Глаз сам тормозит там, где появляется ответ, и ускоряется на остальном.</p>
+<h4>Решение после обзора</h4>
+<p class="formula">Не читать · Просмотреть · Прочитать · Изучить</p>
+<p>Самое большое ускорение в чтении даёт первый вариант. Текст, который вам не нужен, быстрее всего читается, когда вы закрываете его после обзора.</p>
+<h4>Как устроен абзац</h4>
+<p>В деловых и технических текстах главная мысль обычно стоит в первой фразе абзаца, дальше идут пояснение и пример. В новостях самое важное вынесено в начало всего текста. В эссе и художественных текстах это правило не работает, там обзор менее полезен.</p>
+</div></details>
+<nav class="daynav" aria-label="Дни недели">
+<button type="button" data-goto="w5-day1">День 1</button>
+<button type="button" data-goto="w5-day2">День 2</button>
+<button type="button" data-goto="w5-day3">День 3</button>
+<button type="button" data-goto="w5-day4">День 4</button>
+<button type="button" data-goto="w5-day5">День 5</button>
+<button type="button" data-goto="w5-day6">День 6</button>
+<button type="button" data-goto="w5-day7">День 7</button>
+<button type="button" data-goto="w5-cl">Чек-лист</button></nav>
+<article class="day" id="w5-day1"><h2><span class="dnum">День 1</span>Обзор статьи<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d1-c1" data-k="w5-d1-c1"><span>1. Три обзора (15 мин)</span></label><div class="task-body">
+<p>Возьмите три статьи из списка. На каждую — 2 минуты обзора по схеме из конспекта. Запишите для каждой: о чём она, главный тезис, как вы его поняли, и два вопроса к тексту.</p>
+<p>Тезисы и вопросы:</p>
+<textarea class="ans" id="w5-d1-a1" data-k="w5-d1-a1" rows="3" placeholder="Ваш ответ" aria-label="Тезисы и вопросы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d1-c2" data-k="w5-d1-c2"><span>2. Проверка (20 мин)</span></label><div class="task-body">
+<p>Одну из статей прочитайте целиком. Совпал ли тезис? Сколько нового дало полное чтение по сравнению с обзором?</p>
+<p>Что обзор угадал и что упустил:</p>
+<textarea class="ans" id="w5-d1-a2" data-k="w5-d1-a2" rows="3" placeholder="Ваш ответ" aria-label="Что обзор угадал и что упустил"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> три обзора и одна проверка.</p>
+</article>
+<article class="day" id="w5-day2"><h2><span class="dnum">День 2</span>Первые фразы<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d2-c1" data-k="w5-d2-c1"><span>1. Только начала абзацев (10 мин)</span></label><div class="task-body">
+<p>Возьмите длинную статью, на 15–20 минут чтения. Прочитайте только первые фразы абзацев. Перескажите статью письменно.</p>
+<p>Пересказ по первым фразам:</p>
+<textarea class="ans" id="w5-d2-a1" data-k="w5-d2-a1" rows="3" placeholder="Ваш ответ" aria-label="Пересказ по первым фразам"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d2-c2" data-k="w5-d2-c2"><span>2. Полное чтение (25 мин)</span></label><div class="task-body">
+<p>Прочитайте статью целиком в рабочем темпе. Оцените в процентах, сколько смысла вы взяли первым проходом.</p>
+<p>Оценка, %:</p>
+<textarea class="ans" id="w5-d2-a2" data-k="w5-d2-a2" rows="3" placeholder="Ваш ответ" aria-label="Оценка, %"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> вы знаете, сколько смысла дают первые фразы.</p>
+</article>
+<article class="day" id="w5-day3"><h2><span class="dnum">День 3</span>Обзор книги<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d3-c1" data-k="w5-d3-c1"><span>1. Десять минут на книгу (15 мин)</span></label><div class="task-body">
+<p>Возьмите книгу нон-фикшн, которую ещё не читали. Оглавление, введение, заключение, выводы глав. Запишите: главная мысль книги, пять идей, которых вы ждёте, и главы, которые нужны вам лично.</p>
+<p>Карта книги:</p>
+<textarea class="ans" id="w5-d3-a1" data-k="w5-d3-a1" rows="3" placeholder="Ваш ответ" aria-label="Карта книги"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d3-c2" data-k="w5-d3-c2"><span>2. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Перед тем как продолжить текущую главу, сделайте её обзор за 2 минуты.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> карта книги на полстраницы.</p>
+</article>
+<article class="day" id="w5-day4"><h2><span class="dnum">День 4</span>Вопросы к тексту<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d4-c1" data-k="w5-d4-c1"><span>1. Две главы или статьи (30 мин)</span></label><div class="task-body">
+<p>Перед каждой — обзор и три вопроса. Читайте с указкой, ускоряясь там, где ответов нет, и замедляясь там, где они есть. После чтения ответьте на свои вопросы письменно.</p>
+<p>Вопросы и ответы:</p>
+<textarea class="ans" id="w5-d4-a1" data-k="w5-d4-a1" rows="3" placeholder="Ваш ответ" aria-label="Вопросы и ответы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d4-c2" data-k="w5-d4-c2"><span>2. Вывод (5 мин)</span></label><div class="task-body">
+<p>Изменилась ли скорость по сравнению с чтением без вопросов?</p>
+<textarea class="ans" id="w5-d4-a2" data-k="w5-d4-a2" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> шесть вопросов с ответами.</p>
+</article>
+<article class="day" id="w5-day5"><h2><span class="dnum">День 5</span>Читать или нет<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d5-c1" data-k="w5-d5-c1"><span>1. Разбор завалов (25 мин)</span></label><div class="task-body">
+<p>Откройте отложенное: вкладки, закладки, «прочитать позже». Возьмите 10 материалов. На каждый — одна минута обзора и решение: закрыть, просмотреть, прочитать, изучить.</p>
+<p>Сколько в каждой группе:</p>
+<textarea class="ans" id="w5-d5-a1" data-k="w5-d5-a1" rows="3" placeholder="Ваш ответ" aria-label="Сколько в каждой группе"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d5-c2" data-k="w5-d5-c2"><span>2. Правило (10 мин)</span></label><div class="task-body">
+<p>Сформулируйте для себя правило отбора: по каким признакам вы за минуту понимаете, что текст не нужен.</p>
+<textarea class="ans" id="w5-d5-a2" data-k="w5-d5-a2" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> десять решений и личное правило отбора.</p>
+</article>
+<article class="day" id="w5-day6"><h2><span class="dnum">День 6</span>Сигнальные слова<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d6-c1" data-k="w5-d6-c1"><span>1. Маркеры (10 мин)</span></label><div class="task-body">
+<p>Слова, которые показывают, что будет дальше:</p>
+<ul>
+<li>«однако», «но», «на самом деле» — поворот мысли, замедлиться;</li>
+<li>«например», «скажем» — пример, можно ускориться, если мысль уже понятна;</li>
+<li>«во-первых», «во-вторых» — перечень, считать пункты;</li>
+<li>«следовательно», «в итоге», «главное» — вывод, читать внимательно.</li>
+</ul>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d6-c2" data-k="w5-d6-c2"><span>2. Чтение по маркерам (25 мин)</span></label><div class="task-body">
+<p>Прочитайте статью, отмечая маркеры карандашом или мысленно. Меняйте темп по ним.</p>
+<p>Какие маркеры встречались чаще и как менялся темп:</p>
+<textarea class="ans" id="w5-d6-a1" data-k="w5-d6-a1" rows="3" placeholder="Ваш ответ" aria-label="Какие маркеры встречались чаще и как менялся темп"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> чтение с переменным темпом по сигнальным словам.</p>
+</article>
+<article class="day" id="w5-day7"><h2><span class="dnum">День 7</span>Замер и итоги недели<span class="dmin">30 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d7-c1" data-k="w5-d7-c1"><span>1. Замер с обзором (15 мин)</span></label><div class="task-body">
+<p><a href="#speedtest">«Замер скорости»</a>, режим «Бумажная или электронная книга». Перед запуском таймера сделайте двухминутный обзор главы, затем читайте 5 минут.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w5-d7-c2" data-k="w5-d7-c2"><span>2. Итоги (15 мин)</span></label><div class="task-body">
+<p>Сравните понимание с прошлыми замерами. Что далось тяжело:</p>
+<textarea class="ans" id="w5-d7-a1" data-k="w5-d7-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+</article>
+<article class="day wchecklist" id="w5-cl"><h2><span class="dnum">Итог</span>Чек-лист недели 5</h2>
+<label class="chk"><input type="checkbox" id="w5-cl-c1" data-k="w5-cl-c1"><span>три обзора статей по схеме</span></label>
+<label class="chk"><input type="checkbox" id="w5-cl-c2" data-k="w5-cl-c2"><span>чтение по первым фразам с оценкой</span></label>
+<label class="chk"><input type="checkbox" id="w5-cl-c3" data-k="w5-cl-c3"><span>карта одной книги</span></label>
+<label class="chk"><input type="checkbox" id="w5-cl-c4" data-k="w5-cl-c4"><span>две главы с вопросами и ответами</span></label>
+<label class="chk"><input type="checkbox" id="w5-cl-c5" data-k="w5-cl-c5"><span>разобраны 10 отложенных материалов</span></label>
+<label class="chk"><input type="checkbox" id="w5-cl-c6" data-k="w5-cl-c6"><span>чтение по сигнальным словам</span></label>
+<label class="chk"><input type="checkbox" id="w5-cl-c7" data-k="w5-cl-c7"><span>замер недели</span></label>
+<div class="export"><button type="button" class="btn" data-export="5">Экспорт ответов недели в Markdown</button><p class="hint">Соберёт задания, отметки и ваши ответы в один текст для <code>homework/weeks/week-05-answers.md</code>.</p><div class="exportbox" id="exp-5" hidden><textarea id="exp-ta-5" rows="10" readonly aria-label="Экспорт недели"></textarea><div class="row"><button type="button" class="btn" data-copy="exp-ta-5">Скопировать</button><button type="button" class="btn ghost filedl" data-dl="exp-ta-5" data-name="week-05-answers.md">Скачать .md</button></div></div></div>
+</article>
+<nav class="pager"><a href="#week-04">← Неделя 4</a><a href="#week-06">Неделя 6 →</a></nav>
+</section>
+<section class="view" id="week-06" data-week="6" hidden>
+<header class="vhead"><p class="eyebrow">Неделя 6 из 8</p><h1>Просмотровое и поисковое чтение</h1>
+<dl class="meta">
+<div><dt>Цель</dt><dd>научиться за четверть времени брать из текста основное и за секунды находить в нём нужный факт.</dd></div>
+<div><dt>Результат</dt><dd>три рабочих приёма: поиск факта, просмотр по структуре, просмотр по ключевым словам; замер своей скорости просмотра.</dd></div>
+<div><dt>Где сохранять результаты</dt><dd><code>homework/weeks/week-06-answers.md</code>.</dd></div>
+</dl>
+<div class="wbar"><div class="prog" aria-hidden="true"><i data-wprog="6"></i></div><span class="wcount" data-wcount="6"></span><span class="wtime">≈ 4 ч 05 мин за неделю</span></div>
+</header>
+<details class="konspekt" open><summary>Конспект недели: теория и примеры</summary><div class="kbody">
+<h4>Два разных навыка</h4>
+<div class="tbl"><table>
+<thead><tr><th>Режим</th><th>Задача</th><th>Что делает глаз</th></tr></thead>
+<tbody>
+<tr><td><b>Поисковое чтение</b></td><td>Найти конкретное: число, имя, термин, пункт</td><td>Не читает, а сверяет с образцом</td></tr>
+<tr><td><b>Просмотровое чтение</b></td><td>Взять суть и устройство текста</td><td>Читает выборочно: начала, выделения, выводы</td></tr>
+</tbody></table></div>
+<h4>Честная цена просмотра</h4>
+<p>На 700–1000 словах в минуту детали теряются. Просмотр — это не «быстро прочитать всё», а решение, что именно читать. Вы получаете 50–70% основного смысла за 20–30% времени, и для большинства рабочих текстов этого достаточно.</p>
+<h4>Алгоритм просмотра</h4>
+<ol>
+<li>Обзор, как на неделе 5.</li>
+<li>Первые фразы абзацев — полностью.</li>
+<li>Середина абзаца — только ключевые слова, числа и имена.</li>
+<li>Выводы и итоговые абзацы — полностью, в обычном темпе.</li>
+</ol>
+<h4>Про чтение «по диагонали»</h4>
+<p>Взгляд, скользящий зигзагом или вертикально по центру, не считывает весь текст. Он цепляется за заметные слова, и вокруг зацепки вы читаете нормально. Приём хорошо работает как поиск и плохо — как замена чтению.</p>
+<h4>Поиск факта</h4>
+<p>Сначала представьте, как выглядит искомое: четыре цифры года, заглавная буква имени, латиница в русском тексте, знак процента. Ведите взгляд сверху вниз по центру колонки. Слова читать не нужно, нужно дождаться, пока глаз зацепится за образ.</p>
+<h4>Где просматривать нельзя</h4>
+<ul>
+<li>Договоры и документы, которые вы подписываете.</li>
+<li>Инструкции, ошибка в которых дорого стоит.</li>
+<li>Материал, который нужно выучить.</li>
+<li>Художественная литература, которую вы читаете для удовольствия.</li>
+</ul>
+</div></details>
+<nav class="daynav" aria-label="Дни недели">
+<button type="button" data-goto="w6-day1">День 1</button>
+<button type="button" data-goto="w6-day2">День 2</button>
+<button type="button" data-goto="w6-day3">День 3</button>
+<button type="button" data-goto="w6-day4">День 4</button>
+<button type="button" data-goto="w6-day5">День 5</button>
+<button type="button" data-goto="w6-day6">День 6</button>
+<button type="button" data-goto="w6-day7">День 7</button>
+<button type="button" data-goto="w6-cl">Чек-лист</button></nav>
+<article class="day" id="w6-day1"><h2><span class="dnum">День 1</span>Поиск факта<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d1-c1" data-k="w6-d1-c1"><span>1. Разминка (5 мин)</span></label><div class="task-body">
+<p><a href="#flash">«Вспышка»</a>: 4 слова.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d1-c2" data-k="w6-d1-c2"><span>2. Пять поисков (20 мин)</span></label><div class="task-body">
+<p>Возьмите пять длинных справочных статей. До открытия каждой задайте, что ищете: год, имя, число. Засеките время до находки.</p>
+<p>Что искал и за сколько секунд нашёл:</p>
+<textarea class="ans" id="w6-d1-a1" data-k="w6-d1-a1" rows="3" placeholder="Ваш ответ" aria-label="Что искал и за сколько секунд нашёл"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d1-c3" data-k="w6-d1-c3"><span>3. Поиск в рабочем тексте (10 мин)</span></label><div class="task-body">
+<p>То же на рабочем документе или документации: найдите три конкретных параметра или пункта.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> восемь поисков с временем.</p>
+</article>
+<article class="day" id="w6-day2"><h2><span class="dnum">День 2</span>Вертикальный взгляд<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d2-c1" data-k="w6-d2-c1"><span>1. Узкая колонка (10 мин)</span></label><div class="task-body">
+<p>Откройте текст на телефоне. Ведите взгляд сверху вниз по центру колонки, одна остановка на строку. Через 10 минут перескажите. Понимание будет частичным — оцените, насколько.</p>
+<p>Оценка понимания, %:</p>
+<textarea class="ans" id="w6-d2-a1" data-k="w6-d2-a1" rows="3" placeholder="Ваш ответ" aria-label="Оценка понимания, %"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d2-c2" data-k="w6-d2-c2"><span>2. Широкая группа (5 мин)</span></label><div class="task-body">
+<p><a href="#pacer">«Ведущая строка»</a>: группа 5 слов, скорость 500 и выше. Задача — успевать схватывать тему каждой фразы.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d2-c3" data-k="w6-d2-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>В рабочем темпе, с указкой.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> опыт чтения в одну остановку на строку и его честная оценка.</p>
+</article>
+<article class="day" id="w6-day3"><h2><span class="dnum">День 3</span>Просмотр по структуре<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d3-c1" data-k="w6-d3-c1"><span>1. Три статьи по три минуты (15 мин)</span></label><div class="task-body">
+<p>Поставьте таймер. На каждую длинную статью — ровно 3 минуты по алгоритму просмотра. После сигнала запишите три тезиса.</p>
+<p>Тезисы:</p>
+<textarea class="ans" id="w6-d3-a1" data-k="w6-d3-a1" rows="3" placeholder="Ваш ответ" aria-label="Тезисы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d3-c2" data-k="w6-d3-c2"><span>2. Проверка (20 мин)</span></label><div class="task-body">
+<p>Одну статью прочитайте полностью. Сколько тезисов вы взяли верно и что важное пропустили?</p>
+<p>Точность просмотра:</p>
+<textarea class="ans" id="w6-d3-a2" data-k="w6-d3-a2" rows="3" placeholder="Ваш ответ" aria-label="Точность просмотра"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> девять тезисов и проверка одной статьи.</p>
+</article>
+<article class="day" id="w6-day4"><h2><span class="dnum">День 4</span>Ключевые слова на скорости<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d4-c1" data-k="w6-d4-c1"><span>1. Поток (10 мин)</span></label><div class="task-body">
+<p><a href="#rsvp">«Поток слов»</a>: 3 слова, 500–600 слов в минуту. Два подхода по 3 минуты. После каждого назовите тему и два-три факта.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d4-c2" data-k="w6-d4-c2"><span>2. Просмотр главы (15 мин)</span></label><div class="task-body">
+<p>Просмотрите главу книги вдвое быстрее рабочей скорости, цепляясь за существительные, глаголы и числа. Запишите пересказ.</p>
+<p>Пересказ главы:</p>
+<textarea class="ans" id="w6-d4-a1" data-k="w6-d4-a1" rows="3" placeholder="Ваш ответ" aria-label="Пересказ главы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d4-c3" data-k="w6-d4-c3"><span>3. Сверка (10 мин)</span></label><div class="task-body">
+<p>Пролистайте главу ещё раз. Что пересказ исказил?</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> пересказ главы после просмотра.</p>
+</article>
+<article class="day" id="w6-day5"><h2><span class="dnum">День 5</span>Два прохода<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d5-c1" data-k="w6-d5-c1"><span>1. Проход первый (10 мин)</span></label><div class="task-body">
+<p>Новая глава. Пять минут просмотра, затем запишите её карту: тема, три-четыре тезиса, какие места стоит прочитать внимательно.</p>
+<p>Карта главы:</p>
+<textarea class="ans" id="w6-d5-a1" data-k="w6-d5-a1" rows="3" placeholder="Ваш ответ" aria-label="Карта главы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d5-c2" data-k="w6-d5-c2"><span>2. Проход второй (20 мин)</span></label><div class="task-body">
+<p>Прочитайте в рабочем темпе только отмеченные места.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d5-c3" data-k="w6-d5-c3"><span>3. Вывод (5 мин)</span></label><div class="task-body">
+<p>Сравните общее время с линейным чтением главы такого же размера.</p>
+<p>Экономия времени и что потеряно:</p>
+<textarea class="ans" id="w6-d5-a2" data-k="w6-d5-a2" rows="3" placeholder="Ваш ответ" aria-label="Экономия времени и что потеряно"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> глава прочитана в два прохода.</p>
+</article>
+<article class="day" id="w6-day6"><h2><span class="dnum">День 6</span>Рабочий поток<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d6-c1" data-k="w6-d6-c1"><span>1. Почта, треды, документы (25 мин)</span></label><div class="task-body">
+<p>Разберите реальные рабочие тексты: рассылки, длинные обсуждения, документы на согласование. На каждый: обзор, решение, просмотр или чтение. Считайте, сколько разобрали.</p>
+<p>Сколько текстов и в каких режимах:</p>
+<textarea class="ans" id="w6-d6-a1" data-k="w6-d6-a1" rows="3" placeholder="Ваш ответ" aria-label="Сколько текстов и в каких режимах"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d6-c2" data-k="w6-d6-c2"><span>2. Выводы (10 мин)</span></label><div class="task-body">
+<p>Какие типы рабочих текстов можно только просматривать, а какие нельзя?</p>
+<textarea class="ans" id="w6-d6-a2" data-k="w6-d6-a2" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> разобранный рабочий поток и список типов текстов.</p>
+</article>
+<article class="day" id="w6-day7"><h2><span class="dnum">День 7</span>Замер и итоги недели<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d7-c1" data-k="w6-d7-c1"><span>1. Контрольный текст №4 (10 мин)</span></label><div class="task-body">
+<p><a href="#speedtest">«Замер скорости»</a>, «Контрольный текст №4», обычное чтение.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d7-c2" data-k="w6-d7-c2"><span>2. Замер просмотра (10 мин)</span></label><div class="task-body">
+<p>В том же тренажёре выберите режим «Просмотр» и свой текст. Просматривайте 3 минуты, затем честно оцените понимание пересказом.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w6-d7-c3" data-k="w6-d7-c3"><span>3. Итоги (15 мин)</span></label><div class="task-body">
+<p>У вас теперь две скорости: чтения и просмотра. Запишите обе и что далось тяжело:</p>
+<textarea class="ans" id="w6-d7-a1" data-k="w6-d7-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+</article>
+<article class="day wchecklist" id="w6-cl"><h2><span class="dnum">Итог</span>Чек-лист недели 6</h2>
+<label class="chk"><input type="checkbox" id="w6-cl-c1" data-k="w6-cl-c1"><span>восемь поисков факта с временем</span></label>
+<label class="chk"><input type="checkbox" id="w6-cl-c2" data-k="w6-cl-c2"><span>чтение в одну остановку на строку</span></label>
+<label class="chk"><input type="checkbox" id="w6-cl-c3" data-k="w6-cl-c3"><span>три статьи по три минуты с тезисами</span></label>
+<label class="chk"><input type="checkbox" id="w6-cl-c4" data-k="w6-cl-c4"><span>глава в два прохода</span></label>
+<label class="chk"><input type="checkbox" id="w6-cl-c5" data-k="w6-cl-c5"><span>разобран рабочий поток</span></label>
+<label class="chk"><input type="checkbox" id="w6-cl-c6" data-k="w6-cl-c6"><span>контрольный текст №4</span></label>
+<label class="chk"><input type="checkbox" id="w6-cl-c7" data-k="w6-cl-c7"><span>замер скорости просмотра</span></label>
+<div class="export"><button type="button" class="btn" data-export="6">Экспорт ответов недели в Markdown</button><p class="hint">Соберёт задания, отметки и ваши ответы в один текст для <code>homework/weeks/week-06-answers.md</code>.</p><div class="exportbox" id="exp-6" hidden><textarea id="exp-ta-6" rows="10" readonly aria-label="Экспорт недели"></textarea><div class="row"><button type="button" class="btn" data-copy="exp-ta-6">Скопировать</button><button type="button" class="btn ghost filedl" data-dl="exp-ta-6" data-name="week-06-answers.md">Скачать .md</button></div></div></div>
+</article>
+<nav class="pager"><a href="#week-05">← Неделя 5</a><a href="#week-07">Неделя 7 →</a></nav>
+</section>
+<section class="view" id="week-07" data-week="7" hidden>
+<header class="vhead"><p class="eyebrow">Неделя 7 из 8</p><h1>Гибкая скорость и сложные тексты</h1>
+<dl class="meta">
+<div><dt>Цель</dt><dd>научиться выбирать скорость под задачу и текст и переключать её по ходу чтения.</dd></div>
+<div><dt>Результат</dt><dd>личная таблица «тип текста → режим → скорость», освоенный способ работы со сложным текстом, конспект одной трудной статьи.</dd></div>
+<div><dt>Где сохранять результаты</dt><dd><code>homework/weeks/week-07-answers.md</code>.</dd></div>
+</dl>
+<div class="wbar"><div class="prog" aria-hidden="true"><i data-wprog="7"></i></div><span class="wcount" data-wcount="7"></span><span class="wtime">≈ 4 ч 05 мин за неделю</span></div>
+</header>
+<details class="konspekt" open><summary>Конспект недели: теория и примеры</summary><div class="kbody">
+<h4>Четыре передачи</h4>
+<div class="tbl"><table>
+<thead><tr><th>Передача</th><th>Скорость, слов в минуту</th><th>Для чего</th></tr></thead>
+<tbody>
+<tr><td><b>1. Изучающее</b></td><td>100–200</td><td>Договор, спецификация, учебник, код. С голосом и заметками</td></tr>
+<tr><td><b>2. Обычное</b></td><td>250–400</td><td>Книги, статьи, документация по знакомой теме</td></tr>
+<tr><td><b>3. Просмотровое</b></td><td>500–800</td><td>Суть и устройство текста</td></tr>
+<tr><td><b>4. Поисковое</b></td><td>1000 и выше</td><td>Найти конкретный факт</td></tr>
+</tbody></table></div>
+<p>Хороший читатель отличается не максимальной скоростью, а тем, что не читает всё на одной передаче. Переключение идёт и внутри текста: пример и знакомое — быстрее, определение и вывод — медленнее.</p>
+<h4>Сложный текст</h4>
+<p>На трудном материале скорость ограничивают не глаза, а знания: незнакомые термины и плотная логика. Техники первого месяца здесь почти не помогают, помогает порядок работы.</p>
+<p class="formula">Обзор → быстрый проход с пометками «?» → медленный проход по пометкам → пересказ</p>
+<p>Два быстрых прохода обычно дают больше, чем один медленный: на втором у вас уже есть общая картина, и трудные места встают на место.</p>
+<h4>Чтение и запоминание</h4>
+<div class="ex"><div class="ex-bad"><span class="ex-tag">Слабо</span><p>Перечитать главу и выделить маркером половину текста.</p></div><div class="ex-good"><span class="ex-tag">Сильнее</span><p>Закрыть книгу, выписать по памяти пять главных мыслей, открыть и проверить пробелы.</p></div></div>
+<p>Вспоминание без подсказки закрепляет материал заметно лучше перечитывания. Пять минут после главы экономят повторное чтение через месяц.</p>
+<h4>Неродной язык</h4>
+<p>На втором языке скорость ниже на 20–40%, внутренний голос громче. Это нормально. Обзор, вопросы к тексту и группы работают так же, а гнаться за скоростью родного языка не нужно.</p>
+</div></details>
+<nav class="daynav" aria-label="Дни недели">
+<button type="button" data-goto="w7-day1">День 1</button>
+<button type="button" data-goto="w7-day2">День 2</button>
+<button type="button" data-goto="w7-day3">День 3</button>
+<button type="button" data-goto="w7-day4">День 4</button>
+<button type="button" data-goto="w7-day5">День 5</button>
+<button type="button" data-goto="w7-day6">День 6</button>
+<button type="button" data-goto="w7-day7">День 7</button>
+<button type="button" data-goto="w7-cl">Чек-лист</button></nav>
+<article class="day" id="w7-day1"><h2><span class="dnum">День 1</span>Таблица передач<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d1-c1" data-k="w7-d1-c1"><span>1. Ваши тексты (20 мин)</span></label><div class="task-body">
+<p>Перечислите типы текстов, которые читаете регулярно: рабочие документы, спецификации, статьи, книги, почта, обсуждения, художественное. Для каждого запишите цель чтения, передачу и целевую скорость.</p>
+<p>Таблица: тип текста → цель → передача → скорость:</p>
+<textarea class="ans" id="w7-d1-a1" data-k="w7-d1-a1" rows="3" placeholder="Ваш ответ" aria-label="Таблица: тип текста → цель → передача → скорость"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d1-c2" data-k="w7-d1-c2"><span>2. Чтение своей книги (15 мин)</span></label><div class="task-body">
+<p>В рабочем темпе.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> первая версия личной таблицы.</p>
+</article>
+<article class="day" id="w7-day2"><h2><span class="dnum">День 2</span>Переключение внутри текста<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d2-c1" data-k="w7-d2-c1"><span>1. Статья с пометками (25 мин)</span></label><div class="task-body">
+<p>Читайте статью с указкой. Сознательно ускоряйтесь на примерах и знакомом, замедляйтесь на определениях и выводах. Ставьте на полях стрелки вверх и вниз.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d2-c2" data-k="w7-d2-c2"><span>2. Разбор (10 мин)</span></label><div class="task-body">
+<p>Посчитайте стрелки. Где вы ускорялись зря и пришлось вернуться?</p>
+<textarea class="ans" id="w7-d2-a1" data-k="w7-d2-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> статья, прочитанная с переменной скоростью.</p>
+</article>
+<article class="day" id="w7-day3"><h2><span class="dnum">День 3</span>Сложный текст в два прохода<span class="dmin">40 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d3-c1" data-k="w7-d3-c1"><span>1. Обзор (5 мин)</span></label><div class="task-body">
+<p>Возьмите трудный текст из списка. Обзор и три вопроса.</p>
+<p>Вопросы:</p>
+<textarea class="ans" id="w7-d3-a1" data-k="w7-d3-a1" rows="3" placeholder="Ваш ответ" aria-label="Вопросы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d3-c2" data-k="w7-d3-c2"><span>2. Быстрый проход (10 мин)</span></label><div class="task-body">
+<p>Читайте без остановок. Непонятное не разбирайте, ставьте на полях знак вопроса.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d3-c3" data-k="w7-d3-c3"><span>3. Медленный проход (15 мин)</span></label><div class="task-body">
+<p>Вернитесь только к помеченным местам. Читайте на первой передаче, с голосом и заметками.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d3-c4" data-k="w7-d3-c4"><span>4. Пересказ (10 мин)</span></label><div class="task-body">
+<p>Письменно: тезис текста, три опоры, что осталось непонятным.</p>
+<textarea class="ans" id="w7-d3-a2" data-k="w7-d3-a2" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> конспект сложного текста на полстраницы.</p>
+</article>
+<article class="day" id="w7-day4"><h2><span class="dnum">День 4</span>Вспоминание<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d4-c1" data-k="w7-d4-c1"><span>1. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Одна глава в рабочем темпе.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d4-c2" data-k="w7-d4-c2"><span>2. По памяти (10 мин)</span></label><div class="task-body">
+<p>Закройте книгу и выпишите 5–7 главных мыслей главы.</p>
+<p>Мысли по памяти:</p>
+<textarea class="ans" id="w7-d4-a1" data-k="w7-d4-a1" rows="3" placeholder="Ваш ответ" aria-label="Мысли по памяти"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d4-c3" data-k="w7-d4-c3"><span>3. Сверка (5 мин)</span></label><div class="task-body">
+<p>Откройте главу и отметьте, что забыли или исказили.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> список мыслей главы и отмеченные пробелы.</p>
+</article>
+<article class="day" id="w7-day5"><h2><span class="dnum">День 5</span>Техническая документация<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d5-c1" data-k="w7-d5-c1"><span>1. Чтение под вопрос (25 мин)</span></label><div class="task-body">
+<p>Возьмите документацию или спецификацию, которая нужна вам по работе. Сформулируйте вопрос. Найдите по оглавлению нужные разделы, прочитайте их на первой передаче, остальное просмотрите.</p>
+<p>Вопрос и ответ:</p>
+<textarea class="ans" id="w7-d5-a1" data-k="w7-d5-a1" rows="3" placeholder="Ваш ответ" aria-label="Вопрос и ответ"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d5-c2" data-k="w7-d5-c2"><span>2. Проверка (10 мин)</span></label><div class="task-body">
+<p>Что вы пропустили и не было ли это ошибкой?</p>
+<textarea class="ans" id="w7-d5-a2" data-k="w7-d5-a2" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> ответ на рабочий вопрос, найденный за 25 минут.</p>
+</article>
+<article class="day" id="w7-day6"><h2><span class="dnum">День 6</span>Другой язык или художественный текст<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d6-c1" data-k="w7-d6-c1"><span>1. На выбор (25 мин)</span></label><div class="task-body">
+<p>Вариант А: статья на английском с обзором и вопросами, с замером скорости. Вариант Б: художественная книга без всяких приёмов, с голосом и в удобном темпе.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d6-c2" data-k="w7-d6-c2"><span>2. Наблюдения (10 мин)</span></label><div class="task-body">
+<p>Чем это чтение отличалось от рабочего? Какие приёмы включились сами?</p>
+<textarea class="ans" id="w7-d6-a1" data-k="w7-d6-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> понимание, где техники нужны, а где мешают.</p>
+</article>
+<article class="day" id="w7-day7"><h2><span class="dnum">День 7</span>Замер и итоги недели<span class="dmin">30 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d7-c1" data-k="w7-d7-c1"><span>1. Замер на своей книге (10 мин)</span></label><div class="task-body">
+<p><a href="#speedtest">«Замер скорости»</a>, 5 минут.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d7-c2" data-k="w7-d7-c2"><span>2. Обновление таблицы (10 мин)</span></label><div class="task-body">
+<p>Впишите в таблицу передач реальные скорости из журнала вместо предполагаемых.</p>
+<p>Итоговая таблица:</p>
+<textarea class="ans" id="w7-d7-a1" data-k="w7-d7-a1" rows="3" placeholder="Ваш ответ" aria-label="Итоговая таблица"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w7-d7-c3" data-k="w7-d7-c3"><span>3. Итоги (10 мин)</span></label><div class="task-body">
+<p>Что далось тяжело:</p>
+<textarea class="ans" id="w7-d7-a2" data-k="w7-d7-a2" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+</article>
+<article class="day wchecklist" id="w7-cl"><h2><span class="dnum">Итог</span>Чек-лист недели 7</h2>
+<label class="chk"><input type="checkbox" id="w7-cl-c1" data-k="w7-cl-c1"><span>таблица передач с реальными скоростями</span></label>
+<label class="chk"><input type="checkbox" id="w7-cl-c2" data-k="w7-cl-c2"><span>статья с переменной скоростью</span></label>
+<label class="chk"><input type="checkbox" id="w7-cl-c3" data-k="w7-cl-c3"><span>сложный текст в два прохода с конспектом</span></label>
+<label class="chk"><input type="checkbox" id="w7-cl-c4" data-k="w7-cl-c4"><span>вспоминание главы по памяти</span></label>
+<label class="chk"><input type="checkbox" id="w7-cl-c5" data-k="w7-cl-c5"><span>рабочая документация под вопрос</span></label>
+<label class="chk"><input type="checkbox" id="w7-cl-c6" data-k="w7-cl-c6"><span>замер недели</span></label>
+<div class="export"><button type="button" class="btn" data-export="7">Экспорт ответов недели в Markdown</button><p class="hint">Соберёт задания, отметки и ваши ответы в один текст для <code>homework/weeks/week-07-answers.md</code>.</p><div class="exportbox" id="exp-7" hidden><textarea id="exp-ta-7" rows="10" readonly aria-label="Экспорт недели"></textarea><div class="row"><button type="button" class="btn" data-copy="exp-ta-7">Скопировать</button><button type="button" class="btn ghost filedl" data-dl="exp-ta-7" data-name="week-07-answers.md">Скачать .md</button></div></div></div>
+</article>
+<nav class="pager"><a href="#week-06">← Неделя 6</a><a href="#week-08">Неделя 8 →</a></nav>
+</section>
+<section class="view" id="week-08" data-week="8" hidden>
+<header class="vhead"><p class="eyebrow">Неделя 8 из 8</p><h1>Закрепление и личная система чтения</h1>
+<dl class="meta">
+<div><dt>Цель</dt><dd>проверить навык на целой книге, снять финальные замеры и собрать систему, которая останется после курса.</dd></div>
+<div><dt>Результат</dt><dd>финальный замер против стартового, прочитанная за неделю книга, регламент чтения на одну страницу, итоги курса.</dd></div>
+<div><dt>Где сохранять результаты</dt><dd><code>homework/weeks/week-08-answers.md</code>, <code>homework/02-reading-system.md</code>, <code>homework/reviews/month-02-review.md</code>.</dd></div>
+</dl>
+<div class="wbar"><div class="prog" aria-hidden="true"><i data-wprog="8"></i></div><span class="wcount" data-wcount="8"></span><span class="wtime">≈ 4 ч 35 мин за неделю</span></div>
+</header>
+<details class="konspekt" open><summary>Конспект недели: теория и примеры</summary><div class="kbody">
+<h4>Что остаётся после курса</h4>
+<ol>
+<li><b>Обзор перед чтением.</b> Две минуты, которые решают, читать ли вообще и что искать.</li>
+<li><b>Выбор передачи.</b> Изучаю, читаю, просматриваю или ищу.</li>
+<li><b>Указка.</b> Когда внимание плывёт или текст скучный.</li>
+<li><b>Пересказ или вспоминание.</b> Три предложения после статьи, пять мыслей после главы.</li>
+<li><b>Замер раз в месяц.</b> На том же типе текста, чтобы видеть откат.</li>
+</ol>
+<h4>Книга за неделю</h4>
+<p class="formula">Страниц в день = объём книги ÷ 6</p>
+<p>Первый день — обзор и план, шестой — конспект по памяти. Книга на 240 страниц при 300 словах на странице и скорости 350 слов в минуту занимает около трёх с половиной часов чистого чтения, то есть 35 минут в день.</p>
+<h4>Как читать больше, а не только быстрее</h4>
+<ul>
+<li><b>Очередь.</b> Следующая книга выбрана до того, как закончена текущая.</li>
+<li><b>Слоты.</b> Чтение стоит в расписании, а не ждёт свободного времени.</li>
+<li><b>Право бросить.</b> Если после обзора и 30 страниц книга не даёт нужного, закройте её.</li>
+</ul>
+<h4>Откаты</h4>
+<p>В усталости, шуме и на трудных текстах возвращаются полное проговаривание и возвраты взгляда. Это не потеря навыка, а нормальная реакция. Возьмите указку, сделайте минутный разгон или снизьте передачу. Навык держится практикой: 20–30 минут чтения в день его сохраняют, месяц без книг заметно откатывает.</p>
+</div></details>
+<nav class="daynav" aria-label="Дни недели">
+<button type="button" data-goto="w8-day1">День 1</button>
+<button type="button" data-goto="w8-day2">День 2</button>
+<button type="button" data-goto="w8-day3">День 3</button>
+<button type="button" data-goto="w8-day4">День 4</button>
+<button type="button" data-goto="w8-day5">День 5</button>
+<button type="button" data-goto="w8-day6">День 6</button>
+<button type="button" data-goto="w8-day7">День 7</button>
+<button type="button" data-goto="w8-cl">Чек-лист</button></nav>
+<article class="day" id="w8-day1"><h2><span class="dnum">День 1</span>Книга за неделю: план<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d1-c1" data-k="w8-d1-c1"><span>1. Обзор (10 мин)</span></label><div class="task-body">
+<p>Возьмите книгу на 150–250 страниц. Оглавление, введение, заключение. Запишите главную мысль и главы, которые нужны.</p>
+<p>Карта книги:</p>
+<textarea class="ans" id="w8-d1-a1" data-k="w8-d1-a1" rows="3" placeholder="Ваш ответ" aria-label="Карта книги"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d1-c2" data-k="w8-d1-c2"><span>2. План (5 мин)</span></label><div class="task-body">
+<p>Разделите объём на шесть дней. Отметьте главы для просмотра и главы для чтения.</p>
+<p>План по дням:</p>
+<textarea class="ans" id="w8-d1-a2" data-k="w8-d1-a2" rows="3" placeholder="Ваш ответ" aria-label="План по дням"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d1-c3" data-k="w8-d1-c3"><span>3. Чтение своей книги (20 мин)</span></label><div class="task-body">
+<p>Первая сессия.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> карта книги и план на неделю.</p>
+</article>
+<article class="day" id="w8-day2"><h2><span class="dnum">День 2</span>Сессия с разгоном<span class="dmin">40 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d2-c1" data-k="w8-d2-c1"><span>1. Разгон (5 мин)</span></label><div class="task-body">
+<p><a href="#pacer">«Ведущая строка»</a>: минута на 150%, три на 120%.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d2-c2" data-k="w8-d2-c2"><span>2. Чтение книги (30 мин)</span></label><div class="task-body">
+<p>По плану, с указкой.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d2-c3" data-k="w8-d2-c3"><span>3. Отметка (5 мин)</span></label><div class="task-body">
+<p>Сколько страниц и одна фраза о прочитанном.</p>
+<textarea class="ans" id="w8-d2-a1" data-k="w8-d2-a1" rows="3" placeholder="Ваш ответ" aria-label="Ваш ответ"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> дневная норма прочитана.</p>
+</article>
+<article class="day" id="w8-day3"><h2><span class="dnum">День 3</span>Сессия с вопросами<span class="dmin">40 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d3-c1" data-k="w8-d3-c1"><span>1. Вопросы (5 мин)</span></label><div class="task-body">
+<p>Обзор сегодняшних глав и три вопроса.</p>
+<p>Вопросы:</p>
+<textarea class="ans" id="w8-d3-a1" data-k="w8-d3-a1" rows="3" placeholder="Ваш ответ" aria-label="Вопросы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d3-c2" data-k="w8-d3-c2"><span>2. Чтение книги (25 мин)</span></label><div class="task-body">
+<p>По плану.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d3-c3" data-k="w8-d3-c3"><span>3. Вспоминание (10 мин)</span></label><div class="task-body">
+<p>Закройте книгу и ответьте на вопросы по памяти.</p>
+<p>Ответы:</p>
+<textarea class="ans" id="w8-d3-a2" data-k="w8-d3-a2" rows="3" placeholder="Ваш ответ" aria-label="Ответы"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> ответы на три вопроса по памяти.</p>
+</article>
+<article class="day" id="w8-day4"><h2><span class="dnum">День 4</span>Просмотр и чтение<span class="dmin">40 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d4-c1" data-k="w8-d4-c1"><span>1. Просмотр (10 мин)</span></label><div class="task-body">
+<p>Главы, отмеченные для просмотра, пройдите по алгоритму недели 6. Запишите по одному тезису на главу.</p>
+<p>Тезисы:</p>
+<textarea class="ans" id="w8-d4-a1" data-k="w8-d4-a1" rows="3" placeholder="Ваш ответ" aria-label="Тезисы"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d4-c2" data-k="w8-d4-c2"><span>2. Чтение книги (30 мин)</span></label><div class="task-body">
+<p>Ключевые главы — в рабочем темпе.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> второстепенные главы просмотрены, ключевые прочитаны.</p>
+</article>
+<article class="day" id="w8-day5"><h2><span class="dnum">День 5</span>Финал книги и конспект<span class="dmin">40 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d5-c1" data-k="w8-d5-c1"><span>1. Чтение книги (25 мин)</span></label><div class="task-body">
+<p>Завершите книгу или дневную норму.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d5-c2" data-k="w8-d5-c2"><span>2. Конспект по памяти (15 мин)</span></label><div class="task-body">
+<p>Не открывая книгу: пять главных идей и три вещи, которые вы сделаете иначе.</p>
+<p>Конспект:</p>
+<textarea class="ans" id="w8-d5-a1" data-k="w8-d5-a1" rows="3" placeholder="Ваш ответ" aria-label="Конспект"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> конспект книги на полстраницы.</p>
+</article>
+<article class="day" id="w8-day6"><h2><span class="dnum">День 6</span>Регламент чтения<span class="dmin">35 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d6-c1" data-k="w8-d6-c1"><span>1. Личная система (25 мин)</span></label><div class="task-body">
+<p>Напишите регламент на одну страницу:</p>
+<ul>
+<li>когда и сколько вы читаете;</li>
+<li>откуда берётся очередь чтения и как в неё попадают тексты;</li>
+<li>таблица передач из недели 7;</li>
+<li>что вы делаете перед чтением и после него;</li>
+<li>когда делаете ежемесячный замер.</li>
+</ul>
+<p>Регламент:</p>
+<textarea class="ans" id="w8-d6-a1" data-k="w8-d6-a1" rows="3" placeholder="Ваш ответ" aria-label="Регламент"></textarea>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d6-c2" data-k="w8-d6-c2"><span>2. Чтение своей книги (10 мин)</span></label><div class="task-body">
+<p>Если книга не закончена.</p>
+</div></div>
+<p class="result"><b>Результат дня.</b> файл <code>homework/02-reading-system.md</code>.</p>
+</article>
+<article class="day" id="w8-day7"><h2><span class="dnum">День 7</span>Финальный замер и итоги курса<span class="dmin">45 мин</span></h2>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d7-c1" data-k="w8-d7-c1"><span>1. Контрольный текст №5 (10 мин)</span></label><div class="task-body">
+<p><a href="#speedtest">«Замер скорости»</a>, «Контрольный текст №5».</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d7-c2" data-k="w8-d7-c2"><span>2. Замер на своей книге (10 мин)</span></label><div class="task-body">
+<p>5 минут в тех же условиях, что в первый день курса.</p>
+</div></div>
+<div class="task"><label class="chk"><input type="checkbox" id="w8-d7-c3" data-k="w8-d7-c3"><span>3. Итоги курса (25 мин)</span></label><div class="task-body">
+<p>Откройте раздел <a href="#journal">«Журнал замеров»</a> и сравните старт и финиш. Заполните <code>homework/reviews/month-02-review.md</code>: цифры, что сработало, что оставляете в практике.</p>
+<p>Главный вывод курса:</p>
+<textarea class="ans" id="w8-d7-a1" data-k="w8-d7-a1" rows="3" placeholder="Ваш ответ" aria-label="Главный вывод курса"></textarea>
+</div></div>
+<p class="result"><b>Результат дня.</b> заполненный файл <code>homework/reviews/month-02-review.md</code>.</p>
+</article>
+<article class="day wchecklist" id="w8-cl"><h2><span class="dnum">Итог</span>Чек-лист недели 8</h2>
+<label class="chk"><input type="checkbox" id="w8-cl-c1" data-k="w8-cl-c1"><span>книга за неделю прочитана или пройдено 150 страниц</span></label>
+<label class="chk"><input type="checkbox" id="w8-cl-c2" data-k="w8-cl-c2"><span>конспект книги по памяти</span></label>
+<label class="chk"><input type="checkbox" id="w8-cl-c3" data-k="w8-cl-c3"><span>регламент чтения на одну страницу</span></label>
+<label class="chk"><input type="checkbox" id="w8-cl-c4" data-k="w8-cl-c4"><span>контрольный текст №5</span></label>
+<label class="chk"><input type="checkbox" id="w8-cl-c5" data-k="w8-cl-c5"><span>финальный замер на своей книге</span></label>
+<label class="chk"><input type="checkbox" id="w8-cl-c6" data-k="w8-cl-c6"><span>итоги курса</span></label>
+<div class="export"><button type="button" class="btn" data-export="8">Экспорт ответов недели в Markdown</button><p class="hint">Соберёт задания, отметки и ваши ответы в один текст для <code>homework/weeks/week-08-answers.md</code>.</p><div class="exportbox" id="exp-8" hidden><textarea id="exp-ta-8" rows="10" readonly aria-label="Экспорт недели"></textarea><div class="row"><button type="button" class="btn" data-copy="exp-ta-8">Скопировать</button><button type="button" class="btn ghost filedl" data-dl="exp-ta-8" data-name="week-08-answers.md">Скачать .md</button></div></div></div>
+</article>
+<nav class="pager"><a href="#week-07">← Неделя 7</a><a href="#journal">Журнал замеров →</a></nav>
+</section>
+
+<section class="view" id="speedtest" hidden>
+  <header class="vhead">
+    <p class="eyebrow">Инструмент</p>
+    <h1>Замер скорости</h1>
+    <p class="lead">Считает слова в минуту, понимание и эффективную скорость. Контрольные тексты идут с вопросами, свою книгу вы оцениваете пересказом.</p>
+  </header>
+  <div class="card" id="st-setup">
+    <div class="fgrid">
+      <label class="wide">Что читаю<select id="st-src"></select></label>
+      <label>Режим<select id="st-mode"><option value="read">Обычное чтение</option><option value="skim">Просмотр</option></select></label>
+      <label>Неделя курса<input type="number" id="st-week" min="1" max="8"></label>
+    </div>
+    <div id="st-pastebox" hidden><textarea id="st-paste" rows="7" placeholder="Вставьте сюда текст для замера" aria-label="Текст для замера"></textarea></div>
+    <p class="hint" id="st-hint"></p>
+    <div class="row"><button type="button" class="btn" id="st-start">Начать чтение</button></div>
+  </div>
+  <div class="card" id="st-run" hidden>
+    <div class="row stbar"><span class="clock" id="st-clock">0:00</span><button type="button" class="btn" id="st-stop">Дочитал</button><button type="button" class="btn ghost" id="st-cancel">Отменить</button></div>
+    <div class="reader" id="st-text"></div>
+    <p id="st-paper" hidden>Таймер идёт. Читайте свою книгу и нажмите «Дочитал», когда пройдёт 3–5 минут. Запомните, где остановились.</p>
+  </div>
+  <div class="card" id="st-after" hidden>
+    <h2>Проверка понимания</h2>
+    <p class="hint" id="st-time"></p>
+    <div id="st-quiz"></div>
+    <div id="st-self" hidden>
+      <div class="fgrid" id="st-paperwords">
+        <label>Страниц прочитано<input type="number" id="st-pages" min="0" step="0.1" placeholder="2.5"></label>
+        <label>Строк на странице<input type="number" id="st-lines" min="0" placeholder="32"></label>
+        <label>Слов в строке<input type="number" id="st-wpl" min="0" step="0.5" placeholder="9"></label>
+      </div>
+      <p class="hint">Слов в строке: посчитайте слова в трёх полных строках и возьмите среднее.</p>
+      <div class="fgrid">
+        <label>Всего слов<input type="number" id="st-words" min="0"></label>
+        <label class="wide">Понимание по пересказу
+          <select id="st-comp">
+            <option value="100">100%: пересказал все главные мысли и детали</option>
+            <option value="90">90%: все главные мысли, почти все детали</option>
+            <option value="80" selected>80%: все главные мысли, часть деталей</option>
+            <option value="70">70%: главные мысли без деталей</option>
+            <option value="60">60%: большая часть главных мыслей</option>
+            <option value="50">50%: тема и две-три мысли</option>
+            <option value="40">40%: тема и одна мысль</option>
+            <option value="30">30%: только общая тема</option>
+            <option value="20">20%: отдельные обрывки</option>
+          </select></label>
+      </div>
+      <p class="hint">Сначала перескажите вслух или письменно пять главных мыслей, не глядя в текст. Только потом выбирайте оценку.</p>
+    </div>
+    <div class="row"><button type="button" class="btn" id="st-calc">Посчитать</button></div>
+  </div>
+  <div class="card" id="st-result" hidden>
+    <h2>Результат</h2>
+    <div class="kpis k3">
+      <div class="kpi"><span>Скорость, слов в минуту</span><b id="st-kw">—</b></div>
+      <div class="kpi"><span>Понимание</span><b id="st-kc">—</b></div>
+      <div class="kpi"><span>Эффективная скорость</span><b id="st-ke">—</b></div>
+    </div>
+    <p id="st-verdict"></p>
+    <div class="field"><label for="st-note">Заметка к замеру</label><input type="text" id="st-note" placeholder="название книги, время дня, самочувствие"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="st-save">Сохранить в журнал</button><button type="button" class="btn ghost" id="st-again">Не сохранять</button></div>
+  </div>
+</section>
+
+<section class="view" id="pacer" hidden>
+  <header class="vhead">
+    <p class="eyebrow">Инструмент</p>
+    <h1>Ведущая строка</h1>
+    <p class="lead">Подсветка идёт по тексту в заданном темпе, как указка. Взгляд следует за ней и не возвращается. Пробел ставит на паузу.</p>
+  </header>
+  <div class="card">
+    <div class="ctrl">
+      <label class="field">Скорость: <b><span id="p-wv"></span> слов в минуту</b><input type="range" id="p-w" min="100" max="1000" step="10"></label>
+      <label class="field">Слов в группе<select id="p-c"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    </div>
+    <div class="row basebtns" data-for="p-w"></div>
+    <div class="row" style="margin:12px 0"><button type="button" class="btn" id="p-go">Старт</button><button type="button" class="btn ghost" id="p-reset">Сначала</button><span class="clock" id="p-stat"></span></div>
+    <div class="reader" id="p-text" tabindex="0" aria-label="Текст для чтения"></div>
+  </div>
+  <details class="card srcbox"><summary>Свой текст для тренажёров</summary>
+    <textarea class="src" rows="7" placeholder="Вставьте главу или статью. Пока поле пустое, тренажёры берут встроенный учебный текст о движении глаз." aria-label="Свой текст для тренажёров"></textarea>
+    <p class="hint">Один и тот же текст используют «Ведущая строка», «Поток слов» и «Вспышка».</p></details>
+</section>
+
+<section class="view" id="rsvp" hidden>
+  <header class="vhead">
+    <p class="eyebrow">Инструмент</p>
+    <h1>Поток слов</h1>
+    <p class="lead">Слова появляются в одной точке быстрее, чем их можно проговорить. Это упражнение на 3–5 минут, а не способ читать: вернуться к непонятому месту здесь нельзя, и на длинных текстах понимание страдает.</p>
+  </header>
+  <div class="card">
+    <div class="ctrl">
+      <label class="field">Скорость: <b><span id="r-wv"></span> слов в минуту</b><input type="range" id="r-w" min="150" max="1000" step="10"></label>
+      <label class="field">Слов за показ<select id="r-c"><option>1</option><option>2</option><option>3</option></select></label>
+    </div>
+    <div class="row basebtns" data-for="r-w"></div>
+    <div class="stage idle" id="r-word" aria-live="off">Нажмите «Старт»</div>
+    <div class="prog" style="margin:10px 0"><i id="r-bar"></i></div>
+    <div class="row"><button type="button" class="btn" id="r-go">Старт</button><button type="button" class="btn ghost" id="r-reset">Сначала</button><span class="clock" id="r-stat"></span></div>
+  </div>
+  <details class="card srcbox"><summary>Свой текст для тренажёров</summary>
+    <textarea class="src" rows="7" placeholder="Вставьте главу или статью. Пока поле пустое, используется встроенный учебный текст." aria-label="Свой текст для тренажёров"></textarea></details>
+</section>
+
+<section class="view" id="flash" hidden>
+  <header class="vhead">
+    <p class="eyebrow">Инструмент</p>
+    <h1>Вспышка</h1>
+    <p class="lead">Группа слов появляется на долю секунды. Смотрите на крестик, схватывайте группу целиком и вводите её по памяти. Тренирует узнавание оборотов одним взглядом.</p>
+  </header>
+  <div class="card">
+    <div class="ctrl">
+      <label class="field">Слов в группе<select id="f-n"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label class="field">Показ: <b><span id="f-msv"></span> мс</b><input type="range" id="f-ms" min="100" max="1000" step="50"></label>
+    </div>
+    <label class="chk keep" style="font-weight:400"><input type="checkbox" id="f-auto" checked><span>Подстраивать время: три верных подряд сокращают показ на 50 мс, две ошибки подряд увеличивают</span></label>
+    <div class="stage idle" id="f-stage" aria-live="off">Нажмите «Показать»</div>
+    <div class="row" style="margin-top:12px"><input type="text" id="f-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Что вы увидели" aria-label="Что вы увидели" disabled style="flex:1;min-width:180px;width:auto"><button type="button" class="btn" id="f-go">Показать</button></div>
+    <p class="fb" id="f-fb" aria-live="polite"></p>
+    <p class="clock" id="f-stat"></p>
+    <p class="hint">Регистр, знаки препинания и «ё» при проверке не учитываются. Enter работает как кнопка.</p>
+  </div>
+  <details class="card srcbox"><summary>Свой текст для тренажёров</summary>
+    <textarea class="src" rows="7" placeholder="Группы слов берутся из этого текста. Пока поле пустое, используется встроенный учебный текст." aria-label="Свой текст для тренажёров"></textarea></details>
+</section>
+
+<section class="view" id="schulte" hidden>
+  <header class="vhead">
+    <p class="eyebrow">Инструмент</p>
+    <h1>Таблица Шульте</h1>
+    <p class="lead">Смотрите в центр таблицы и нажимайте числа по порядку, находя их боковым зрением. Это разминка внимания на 3–5 минут перед чтением. Зону чёткого зрения она не расширяет, и на скорость чтения напрямую не влияет.</p>
+  </header>
+  <div class="card">
+    <div class="row"><label class="field" style="flex-direction:row;align-items:center;gap:8px">Размер<select id="h-n" style="width:auto"><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5" selected>5 × 5</option><option value="6">6 × 6</option><option value="7">7 × 7</option></select></label>
+      <button type="button" class="btn" id="h-go">Новая таблица</button><span class="clock" id="h-clock">0.0 с</span></div>
+    <p id="h-msg" aria-live="polite" style="margin:12px 0 8px;font-weight:600;min-height:1.6em"></p>
+    <div class="sgrid" id="h-grid"></div>
+    <p class="hint" id="h-best" style="margin-top:12px"></p>
+    <p class="hint">Ориентир для таблицы 5 × 5: 40–50 секунд в начале, 25–30 после пары недель.</p>
+  </div>
+</section>
+
+<section class="view" id="journal" hidden>
+  <header class="vhead">
+    <p class="eyebrow">Инструмент</p>
+    <h1>Журнал замеров</h1>
+    <p class="lead">Все замеры в одном месте. Сравнивайте эффективную скорость: она показывает, сколько смысла вы забираете за минуту.</p>
+  </header>
+  <div class="card">
+    <div class="kpis k3">
+      <div class="kpi"><span>Старт, слов в минуту</span><b id="j-k1">—</b><em id="j-k1t"></em></div>
+      <div class="kpi"><span>Последний замер</span><b id="j-k2">—</b><em id="j-k2t"></em></div>
+      <div class="kpi"><span>Изменение</span><b id="j-k3">—</b><em id="j-k3t"></em></div>
+    </div>
+    <div id="j-chartwrap" hidden>
+      <h3>Обычное чтение, слов в минуту</h3>
+      <div class="legend"><span><i class="sw s1"></i>Скорость</span><span><i class="sw s2"></i>Эффективная скорость</span></div>
+      <div class="chartbox"><div id="j-chart"></div><div class="tip" id="j-tip" hidden></div></div>
+    </div>
+    <div class="field" style="max-width:260px;margin-top:8px"><label for="j-base">Базовая скорость для тренажёров</label><input type="number" id="j-base" min="0" placeholder="появится после первого замера"></div>
+  </div>
+  <div class="card">
+    <h2>Замеры</h2>
+    <p class="hint" id="j-empty">Журнал пуст. Первая запись появится после стартового замера в День 1.</p>
+    <div class="tbl" id="j-tablewrap" hidden><table>
+      <thead><tr><th>Дата</th><th>Нед.</th><th>Текст</th><th class="n">Слов</th><th class="n">Время</th><th class="n">Сл/мин</th><th class="n">Поним.</th><th class="n">Эфф.</th><th></th></tr></thead>
+      <tbody id="j-rows"></tbody>
+    </table></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn ghost" id="j-csv">Показать CSV для speed-log.csv</button><button type="button" class="btn ghost" id="j-reset">Очистить журнал</button></div>
+    <div id="j-csvbox" hidden><textarea id="j-csv-ta" rows="6" readonly aria-label="CSV журнала"></textarea>
+      <div class="row"><button type="button" class="btn" data-copy="j-csv-ta">Скопировать</button><button type="button" class="btn ghost filedl" data-dl="j-csv-ta" data-name="speed-log.csv">Скачать .csv</button></div></div>
+  </div>
+  <div class="card">
+    <h2>Добавить замер вручную</h2>
+    <p class="hint">Если засекали время сами, например читая бумажную книгу с таймером телефона.</p>
+    <form class="fgrid" autocomplete="off" onsubmit="return false">
+      <label>Дата<input type="date" id="j-date"></label>
+      <label>Неделя курса<input type="number" id="j-week" min="1" max="8"></label>
+      <label>Режим<select id="j-mode"><option value="read">Обычное чтение</option><option value="skim">Просмотр</option></select></label>
+      <label class="wide">Текст<input type="text" id="j-src" placeholder="Своя книга"></label>
+      <label>Слов<input type="number" id="j-words" min="0"></label>
+      <label>Минут<input type="number" id="j-min" min="0"></label>
+      <label>Секунд<input type="number" id="j-sec" min="0" max="59"></label>
+      <label>Понимание, %<input type="number" id="j-comp" min="0" max="100" step="5"></label>
+      <label class="wide">Заметка<input type="text" id="j-note"></label>
+    </form>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="j-add">Добавить в журнал</button></div>
+  </div>
+</section>
+
+<section class="view" id="cheats" hidden>
+  <header class="vhead">
+    <p class="eyebrow">Справка</p>
+    <h1>Шпаргалки</h1>
+    <p class="lead">Всё, что нужно держать под рукой после курса. Те же тексты лежат в папке <code>templates/</code>.</p>
+  </header>
+  <div class="card">
+    <h2>Перед чтением: две минуты</h2>
+    <ol class="rules">
+      <li><b>Зачем я это читаю?</b> Одна фраза. Если ответа нет, текст можно закрыть.</li>
+      <li><b>Обзор.</b> Заголовки, первый абзац, первые фразы абзацев, выделения, последний абзац.</li>
+      <li><b>Два-три вопроса к тексту.</b></li>
+      <li><b>Решение.</b> Не читать, просмотреть, прочитать, изучить.</li>
+      <li><b>Передача.</b> Выберите скорость под решение.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Четыре передачи</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Передача</th><th>Слов в минуту</th><th>Когда</th><th>Как</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Изучающее</b></td><td>100–200</td><td>Договор, спецификация, учебник, код</td><td>С голосом, с заметками, с возвратами</td></tr>
+        <tr><td><b>2. Обычное</b></td><td>250–400</td><td>Книги, статьи, знакомая документация</td><td>Группами, с указкой, голос на ключевых словах</td></tr>
+        <tr><td><b>3. Просмотровое</b></td><td>500–800</td><td>Нужна суть и устройство текста</td><td>Первые фразы, ключевые слова, выводы</td></tr>
+        <tr><td><b>4. Поисковое</b></td><td>1000 и выше</td><td>Нужен конкретный факт</td><td>Держать образ искомого, взгляд по центру вниз</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h2>Во время чтения</h2>
+    <ul class="rules">
+      <li><b>Указка</b> ведёт под строкой в ровном темпе, взгляд чуть выше кончика.</li>
+      <li><b>Группы</b> по 2–4 слова, три-четыре остановки на книжную строку.</li>
+      <li><b>Края строки</b> не читать: первая остановка на втором слове, последняя на предпоследнем.</li>
+      <li><b>Возврат</b> только как решение: дочитать абзац, потом перечитать его целиком.</li>
+      <li><b>Голос</b> звучит на ключевых словах. На формулах, терминах и договорах включается полностью.</li>
+      <li><b>Сигнальные слова:</b> «однако» — замедлиться, «например» — можно ускориться, «в итоге» — читать внимательно.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>После чтения</h2>
+    <ul class="rules">
+      <li><b>Статья:</b> три предложения, не глядя в текст. О чём, что утверждает автор, чем подтверждает.</li>
+      <li><b>Глава:</b> пять мыслей по памяти, затем сверка.</li>
+      <li><b>Книга:</b> полстраницы конспекта: пять идей и три действия.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Когда навык проседает</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Что происходит</th><th>Что делать</th></tr></thead>
+      <tbody>
+        <tr><td>Вернулось проговаривание каждого слова</td><td>Минута разгона в «Ведущей строке» на 150%, затем обычный темп</td></tr>
+        <tr><td>Взгляд блуждает, абзац читается дважды</td><td>Взять указку, закрыть прочитанное листом бумаги</td></tr>
+        <tr><td>Скорость есть, пересказ не получается</td><td>Снизить темп на 15%, перед чтением задать вопросы к тексту</td></tr>
+        <tr><td>Через 20 минут темп падает</td><td>Перерыв на две минуты, взгляд вдаль</td></tr>
+        <tr><td>Текст не идёт ни на какой скорости</td><td>Не хватает знаний темы: сначала обзорный материал попроще</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h2>Чего от скорочтения ждать не стоит</h2>
+    <ul class="rules">
+      <li>Читать страницу одним взглядом нельзя: чётко глаз видит 7–8 знаков справа от точки остановки.</li>
+      <li>Полностью убрать внутренний голос нельзя и не нужно: на сложных текстах он держит понимание.</li>
+      <li>Выше 400–500 слов в минуту на незнакомом материале понимание падает. Это просмотр, и это нормальный инструмент, если выбирать его сознательно.</li>
+      <li>Главный источник скорости на длинной дистанции — начитанность и знание темы.</li>
+    </ul>
+  </div>
+</section>
+
+
+</main>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="readcourse:v1", NW=8, TEXTS=[{"title": "Стальной ящик", "week": "неделя 1", "text": "До середины прошлого века морские грузы перевозили поштучно. Мешки, ящики и бочки грузчики вручную переносили с причала в трюм. Судно могло простоять в порту дольше, чем длился сам рейс, а погрузка обходилась дороже перехода через океан. Часть товара билась, часть пропадала.\n\nАмериканский владелец грузовиков Малком Маклин много лет наблюдал, как его машины часами ждут разгрузки в порту. Он задал простой вопрос: зачем перекладывать товар, если можно перенести на корабль весь кузов целиком? В апреле 1956 года переоборудованный танкер «Идеал-Икс» вышел из Ньюарка в Хьюстон с 58 металлическими ящиками на палубе. Так начались контейнерные перевозки.\n\nЭкономия оказалась огромной. Погрузка тонны обычного груза стоила тогда почти шесть долларов, тонны груза в контейнере — около шестнадцати центов. Кран переносил ящик за пару минут, и судно уходило из порта через несколько часов, а не дней.\n\nНо сама по себе коробка мало что меняла. Нужны были единые размеры, чтобы контейнер подходил к любому судну, вагону и грузовику. О стандартах спорили около десяти лет, и к концу шестидесятых мир договорился: основными стали контейнеры длиной двадцать и сорок футов. Маклин помог этому, бесплатно открыв свои патенты на угловые крепления.\n\nПоследствия вышли далеко за пределы портов. Старые причалы в центрах городов опустели, а новые терминалы выросли там, где хватало места для кранов и площадок. Перевозка подешевела настолько, что производить вещи стало выгодно за тысячи километров от покупателя. Обычный стальной ящик изменил мировую торговлю сильнее, чем многие сложные изобретения.", "q": [["Что предложил Маклин?", ["Переносить на судно весь кузов целиком", "Строить более быстрые суда", "Заменить грузчиков конвейером", "Возить срочные грузы самолётами"]], ["Откуда и куда шёл первый рейс с контейнерами?", ["Из Ньюарка в Хьюстон", "Из Нью-Йорка в Лондон", "Из Хьюстона в Роттердам", "Из Сан-Франциско в Токио"]], ["Сколько стоила погрузка тонны груза в контейнере?", ["Около шестнадцати центов", "Почти шесть долларов", "Около одного доллара", "Около шестидесяти центов"]], ["Что понадобилось, чтобы контейнеры заработали по всему миру?", ["Единые размеры", "Более мощные двигатели", "Отмена пошлин", "Новые океанские маршруты"]], ["Как контейнеры изменили города?", ["Причалы в центрах опустели, терминалы переехали на просторные площадки", "Порты перенесли ближе к центру", "Вокруг старых причалов выросли склады", "Портовые города потеряли население"]]]}, {"title": "Мера для всех", "week": "неделя 2", "text": "До конца восемнадцатого века единицы длины во Франции менялись от города к городу. Мер было так много, что локоть ткани на одном рынке не совпадал с локтем на соседнем, и это было удобно только тем, кто умел на этом зарабатывать.\n\nПосле революции Академия наук предложила создать меру, которая не принадлежала бы ни королю, ни городу. Метр решили определить через саму планету: как одну десятимиллионную часть расстояния от Северного полюса до экватора по меридиану, проходящему через Париж.\n\nЧтобы узнать эту длину, астрономы Деламбр и Мешен в 1792 году отправились измерять дугу меридиана от Дюнкерка до Барселоны. Работа, рассчитанная на год, заняла почти семь лет. Шла война, учёных принимали за шпионов и арестовывали, а их приборы и сигнальные знаки на колокольнях пугали крестьян. В 1799 году по итогам экспедиции изготовили платиновый эталон и поместили его в архив.\n\nПозже выяснилось, что в расчёты вкралась ошибка: эталон получился примерно на пятую долю миллиметра короче задуманного. Менять его не стали. Важнее точного соответствия Земле оказалось то, что у всех появилась одна и та же мера.\n\nВ 1875 году семнадцать государств подписали Метрическую конвенцию и договорились хранить общие эталоны. Сам метр с тех пор несколько раз определяли заново, каждый раз точнее. С 1983 года это расстояние, которое свет проходит в вакууме за строго заданную крошечную долю секунды. Металлический стержень больше не нужен: воспроизвести метр может любая лаборатория, у которой есть точные часы.\n\nЗамысел революционеров сбылся, хотя и не так, как они думали. Мера действительно стала общей для всех и привязанной к природе.", "q": [["Через что определили метр вначале?", ["Через долю расстояния от полюса до экватора", "Через длину секундного маятника", "Через средний шаг взрослого человека", "Через длину королевской стопы"]], ["Между какими городами измеряли дугу меридиана?", ["Дюнкерк и Барселона", "Париж и Марсель", "Кале и Мадрид", "Брест и Рим"]], ["Сколько времени заняла экспедиция?", ["Почти семь лет вместо одного года", "Ровно год, как и планировали", "Несколько месяцев", "Больше двадцати лет"]], ["Что сделали, когда обнаружили ошибку в эталоне?", ["Оставили эталон как есть", "Изготовили новый эталон", "Повторили экспедицию", "Отказались от метра"]], ["Как метр определяется с 1983 года?", ["Через расстояние, которое проходит свет", "Через платиновый стержень в архиве", "Через длину парижского меридиана", "Через размер атома"]]]}, {"title": "Адрес в танце", "week": "неделя 4", "text": "Пчела, нашедшая богатую цветами поляну, возвращается в улей, и через несколько минут туда же летят десятки её сестёр. Они не следуют за разведчицей: многие вылетают сами и находят место, которого никогда не видели. Как пчёлы передают адрес, выяснил австрийский зоолог Карл фон Фриш, изучавший их несколько десятилетий.\n\nОн метил пчёл краской, ставил кормушки с сиропом на разном расстоянии от улья и наблюдал за сотами через стеклянную стенку. Оказалось, что вернувшаяся разведчица танцует. Если корм рядом, она бегает по кругу: это сигнал «ищите поблизости». Если корм далеко, танец меняется. Пчела пробегает по прямой, быстро виляя брюшком, затем возвращается по дуге и повторяет пробежку.\n\nВ прямой пробежке зашифрованы две величины. Первая — расстояние: чем дольше длится виляние, тем дальше лететь. Вторая — направление. В тёмном улье соты висят вертикально, и пчела использует силу тяжести как замену солнцу. Пробежка строго вверх значит «летите прямо на солнце», а отклонение на сорок градусов вправо от вертикали — «держите курс на сорок градусов правее солнца».\n\nСолнце за день смещается по небу, и пчёлы это учитывают: разведчица, которая танцует долго, постепенно поворачивает направление пробежки.\n\nПоначалу коллеги фон Фришу не верили. Слишком сложным казался такой язык для насекомого. Споры шли десятилетиями, пока опыты с радарами, которые отслеживают полёт отдельной пчелы, не подтвердили: новички действительно летят туда, куда указывает танец. В 1973 году фон Фриш получил Нобелевскую премию. Его открытие остаётся одним из немногих известных примеров того, как животные сообщают друг другу о предмете, которого нет перед глазами.", "q": [["Что означает танец по кругу?", ["Корм находится близко", "Корм находится далеко", "Улью грозит опасность", "Пора искать новое жильё"]], ["Чем пчела сообщает расстояние?", ["Длительностью виляющей пробежки", "Числом кругов", "Громкостью жужжания", "Скоростью возвращения по дуге"]], ["Что заменяет пчёлам солнце в тёмном улье?", ["Сила тяжести, то есть вертикаль", "Свет от входа в улей", "Запах принесённых цветов", "Тепло от соседних пчёл"]], ["Как фон Фриш наблюдал за пчёлами?", ["Метил их краской и смотрел через стеклянную стенку", "Снимал улей скрытой камерой", "Записывал звуки улья", "Вскрывал улей по ночам"]], ["Что окончательно подтвердило его выводы?", ["Опыты с радарами", "Нобелевская премия", "Компьютерная модель улья", "Наблюдения пчеловодов"]]]}, {"title": "Один лист, много чаёв", "week": "неделя 6", "text": "Зелёный, чёрный, белый чай и улун выглядят и пахнут так по-разному, что их легко принять за листья разных растений. На самом деле всё это одно растение, камелия китайская. Разница возникает после сбора, и главную роль в ней играет окисление.\n\nВ свежем листе есть ферменты, которые при повреждении клеток начинают взаимодействовать с кислородом. Лист темнеет, как темнеет надкушенное яблоко, а его вкус из травянистого становится более плотным и сладковатым. Мастер управляет этим процессом: решает, запускать ли его, насколько глубоко и в какой момент остановить.\n\nДля зелёного чая окисление останавливают почти сразу. Лист нагревают: в Китае обычно прожаривают в горячем котле, в Японии обрабатывают паром. Ферменты разрушаются, и лист сохраняет зелёный цвет и свежий вкус. Для чёрного чая поступают наоборот. Лист подвяливают, скручивают, чтобы разрушить клетки и выпустить сок, и оставляют окисляться до конца. Только потом его сушат.\n\nУлун находится между ними. Листья встряхивают в корзинах, повреждая только края, и окисление проходит частично, от лёгкого до почти полного. Поэтому улуны так разнообразны: одни близки к зелёному чаю, другие к чёрному. Белый чай обрабатывают меньше всего: молодые почки и листья просто подвяливают и сушат.\n\nОсобняком стоит пуэр. Его вкус создают не ферменты самого листа, а микроорганизмы. Спрессованный чай годами вызревает, и в нём идёт настоящая ферментация. Поэтому пуэр, в отличие от зелёного чая, со временем не выдыхается, а меняется, и выдержанный ценится заметно выше свежего.\n\nПутаницу добавляют названия. То, что в Европе зовут чёрным чаем, в Китае называют красным, по цвету настоя. А чёрным там считают как раз пуэр и его родственников.", "q": [["Из скольких растений делают зелёный, чёрный, белый чай и улун?", ["Из одного", "Из двух", "Из четырёх", "Для каждого чая своё"]], ["Как останавливают окисление при производстве зелёного чая?", ["Лист нагревают", "Лист замораживают", "Лист прессуют", "Лист долго сушат на солнце"]], ["Зачем лист скручивают при производстве чёрного чая?", ["Чтобы разрушить клетки и выпустить сок", "Чтобы придать красивую форму", "Чтобы быстрее удалить влагу", "Чтобы лист занимал меньше места"]], ["Что создаёт вкус пуэра?", ["Микроорганизмы", "Ферменты самого листа", "Дым при сушке", "Добавленные травы"]], ["Какой чай в Китае называют красным?", ["Тот, что в Европе зовут чёрным", "Улун", "Пуэр", "Белый чай"]]]}, {"title": "Часы на орбите", "week": "неделя 8", "text": "Навигатор в телефоне ничего не передаёт на спутники. Он только слушает. Каждый спутник системы GPS непрерывно сообщает две вещи: где он находится и сколько сейчас времени на его часах. Приёмник сравнивает время отправки сигнала со временем получения и, зная скорость света, вычисляет расстояние до спутника.\n\nОдного расстояния мало. Оно говорит лишь о том, что вы находитесь где-то на поверхности огромной сферы вокруг спутника. Второй спутник даёт вторую сферу, третий — третью, и их пересечение оставляет одну точку. На практике нужен ещё и четвёртый. Дело в том, что часы в телефоне дешёвые и неточные, а ошибка в одну миллионную долю секунды сдвигает положение на триста метров. Четвёртый сигнал позволяет вычислить и исправить ошибку собственных часов приёмника.\n\nНа самих спутниках стоят атомные часы. Спутники летают на высоте около двадцати тысяч километров и делают два оборота вокруг Земли в сутки. Сигнал идёт до поверхности меньше десятой доли секунды.\n\nПри такой точности становятся заметны эффекты теории относительности. Спутник движется быстро, и из-за этого его часы немного отстают. Но он находится далеко от Земли, где тяготение слабее, и из-за этого часы спешат, причём сильнее. В сумме часы на орбите уходят вперёд примерно на тридцать восемь миллионных долей секунды в сутки. Число кажется ничтожным, но без поправки ошибка в координатах росла бы примерно на десять километров каждый день.\n\nИнженеры учли это заранее. Частоту спутниковых часов ещё на Земле настраивают чуть ниже нужной, чтобы на орбите они шли правильно. Так теория, которую часто считают далёкой от жизни, работает каждый раз, когда вы прокладываете маршрут.", "q": [["Что делает навигатор в телефоне?", ["Только принимает сигналы спутников", "Отправляет запрос на спутник и ждёт ответа", "Обменивается данными с ближайшей вышкой", "Измеряет магнитное поле Земли"]], ["Зачем нужен четвёртый спутник?", ["Чтобы исправить ошибку часов приёмника", "Чтобы определить скорость движения", "На случай поломки одного из трёх", "Чтобы усилить слабый сигнал"]], ["На какой высоте летают спутники GPS?", ["Около двадцати тысяч километров", "Около четырёхсот километров", "Около двух тысяч километров", "Около двухсот тысяч километров"]], ["Как в сумме ведут себя часы на орбите?", ["Спешат примерно на 38 миллионных долей секунды в сутки", "Отстают примерно на 38 миллионных долей секунды в сутки", "Идут так же, как на Земле", "Спешат примерно на 38 секунд в сутки"]], ["Как инженеры решили эту проблему?", ["Заранее настроили частоту часов чуть ниже нужной", "Каждый день переводят часы с Земли", "Приёмник отбрасывает неточные сигналы", "Спутники опустили на более низкую орбиту"]]]}], SAMPLE="Когда мы читаем, глаза не скользят по строке плавно. Они движутся скачками и делают короткие остановки. Только во время остановки, которая длится около четверти секунды, мозг получает новую информацию. Во время скачка мы практически ничего не видим.\n\nЗа одну остановку взгляд чётко захватывает немного: слово, на которое он направлен, и ещё несколько знаков справа. Дальше буквы расплываются, но мозг всё равно использует эту нечёткую картинку. По длине и очертаниям следующего слова он заранее решает, куда прыгнуть, а короткие и предсказуемые слова часто пропускает совсем.\n\nПримерно каждый седьмой или десятый скачок направлен назад. Иногда возврат нужен: мы не поняли фразу или потеряли связь между её частями. Но часто это просто привычка перепроверять уже прочитанное.\n\nОпытный читатель отличается от начинающего не шириной зрения. Он делает меньше остановок, они короче, и возвращается он реже. Причина в знаниях: знакомые слова и обороты узнаются быстрее, а смысл фразы угадывается раньше, чем она дочитана.\n\nПоэтому скорость чтения растёт двумя путями. Первый путь — убрать лишние движения и держать ровный темп. Второй — много читать, чтобы всё больше слов и мыслей становились знакомыми. Упражнения помогают с первым, книги помогают со вторым.";
+var S={v:{},log:[],base:0,text:"",best:{},set:{},done:{}};
+try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); if(o&&o.v){S=o; S.log=S.log||[]; S.best=S.best||{}; S.set=S.set||{}; S.done=S.done||{}; S.text=S.text||""; S.base=+S.base||0;}}}catch(e){}
+var saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}},250);}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function toast(t){var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},2600);}
+function fit(t){t.style.height="auto";t.style.height=Math.max(72,t.scrollHeight+2)+"px";}
+function fmtT(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+var LET=/[A-Za-zА-Яа-яЁё0-9]/;
+function toks(t){var o=[];t.trim().split(/\s+/).forEach(function(w){if(!w)return;if(!LET.test(w)&&o.length)o[o.length-1]+=" "+w;else o.push(w);});return o;}
+function wc(t){return toks(t).filter(function(w){return LET.test(w);}).length;}
+function src(){return (S.text||"").trim()||SAMPLE;}
+function groups(w,n){var g=[],s=0;for(var i=0;i<w.length;i++){var len=i-s+1,x=w[i];
+  if(len>=n||/[.!?…]["»)]?$/.test(x)||(/[,;:—]$/.test(x)&&len>=Math.min(2,n))){g.push([s,i]);s=i+1;}}
+  if(s<w.length)g.push([s,w.length-1]);return g;}
+
+/* --- ответы и отметки --- */
+$$("[data-k]").forEach(function(el){
+  var k=el.getAttribute("data-k");
+  if(el.type==="checkbox"){el.checked=!!S.v[k];el.addEventListener("change",function(){S.v[k]=el.checked;save();progress();});}
+  else{el.value=S.v[k]||"";el.addEventListener("input",function(){S.v[k]=el.value;save();fit(el);});}
+});
+
+/* --- прогресс --- */
+function wid(n){return "week-"+("0"+n).slice(-2);}
+function weekStat(n){var b=$$('#'+wid(n)+' input[type=checkbox]');return [b.filter(function(x){return x.checked;}).length,b.length];}
+function progress(){
+  var d=0,t=0;
+  for(var n=1;n<=NW;n++){(function(n){var s=weekStat(n);d+=s[0];t+=s[1];
+    var pct=s[1]?Math.round(s[0]/s[1]*100):0;
+    $$('[data-wprog="'+n+'"]').forEach(function(i){i.style.width=pct+"%";});
+    $$('[data-wcount="'+n+'"]').forEach(function(e){e.textContent=s[0]+" из "+s[1];});
+    $$('[data-navprog="'+n+'"]').forEach(function(e){e.textContent=s[0]===s[1]?"✓":(s[0]?pct+"%":"");e.classList.toggle("done",s[0]===s[1]);});
+    $$('#'+wid(n)+' .day').forEach(function(day){
+      var cb=$$('input[type=checkbox]',day), btn=$('[data-goto="'+day.id+'"]');
+      if(btn)btn.classList.toggle("full",cb.length>0&&cb.every(function(x){return x.checked;}));
+    });})(n);
+  }
+  $("#total-bar").style.width=(t?d/t*100:0)+"%";
+  $("#total-label").textContent="Прогресс курса: "+d+" из "+t+" пунктов";
+  var nx=$('.view[data-week] .day input[type=checkbox]:not(:checked)');
+  if(nx){var day=nx.closest(".day"),wk=nx.closest(".view");
+    $("#next-text").textContent="Неделя "+wk.getAttribute("data-week")+". "+$("h2",day).textContent.replace(/\d+ мин.*$/,"").replace(/^(День \d+|Итог)/,"$1. ");
+    $("#next-link").hidden=false;$("#next-link").href="#"+wk.id; $("#next-link").onclick=function(){setTimeout(function(){day.scrollIntoView();},60);};
+  }else{$("#next-text").textContent="Все пункты курса отмечены. Сравните старт и финиш в журнале замеров и раз в месяц делайте контрольный замер.";$("#next-link").hidden=true;}
+}
+
+/* --- навигация --- */
+function route(){
+  var id=(location.hash||"#start").slice(1),el=document.getElementById(id); if(!el||!el.classList.contains("view"))id="start";
+  haltAll();
+  $$(".view").forEach(function(v){v.hidden=v.id!==id;});
+  $$("[data-nav]").forEach(function(a){if(a.getAttribute("data-nav")===id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  $("#side").classList.remove("open");$("#menubtn").setAttribute("aria-expanded","false");
+  $$("#"+id+" textarea.ans").forEach(fit);
+  if(id==="pacer")pBuild(); if(id==="rsvp")rBuild(); if(id==="journal")renderLog(); if(id==="flash")fReset(); if(id==="schulte")hIdle();
+  if(id==="pacer"||id==="rsvp")baseBtns();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+$("#menubtn").addEventListener("click",function(){var o=$("#side").classList.toggle("open");this.setAttribute("aria-expanded",o?"true":"false");});
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-goto]"); if(g){var el=document.getElementById(g.getAttribute("data-goto")); if(el)el.scrollIntoView(); return;}
+  var c=e.target.closest("[data-copy]"); if(c){copyFrom(document.getElementById(c.getAttribute("data-copy"))); return;}
+  var x=e.target.closest("[data-export]"); if(x){exportWeek(+x.getAttribute("data-export")); return;}
+  var d=e.target.closest("[data-dl]"); if(d){download(document.getElementById(d.getAttribute("data-dl")).value,d.getAttribute("data-name")); return;}
+  var r=e.target.closest("[data-del]"); if(r){S.log.splice(+r.getAttribute("data-del"),1); save(); renderLog(); return;}
+  var b=e.target.closest("[data-setw]"); if(b){var inp=document.getElementById(b.getAttribute("data-for"));inp.value=Math.max(+inp.min,Math.min(+inp.max,Math.round(+b.getAttribute("data-setw")/10)*10));inp.dispatchEvent(new Event("input"));}
+});
+function copyFrom(el){
+  var text=("value" in el)?el.value:el.textContent;
+  function fallback(){if(el.select){el.focus();el.select();}toast("Текст выделен: нажмите Ctrl+C или ⌘C");}
+  try{navigator.clipboard.writeText(text).then(function(){toast("Скопировано");},fallback);}catch(e){fallback();}
+}
+function download(text,name){try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();}catch(e){toast("Не удалось скачать: скопируйте текст");}}
+if(location.protocol!=="file:")$$(".filedl").forEach(function(b){b.hidden=true;});
+
+/* --- экспорт недели в Markdown --- */
+function walk(node,out){
+  Array.prototype.forEach.call(node.children,function(el){
+    if(el.classList.contains("export"))return;
+    if(el.classList.contains("task")){var cb=$("input",el);out.push("",(cb.checked?"- [x] ":"- [ ] ")+$(".chk span",el).textContent);walk($(".task-body",el),out);}
+    else if(el.classList.contains("chk")){out.push(($("input",el).checked?"- [x] ":"- [ ] ")+$("span",el).textContent);}
+    else if(el.tagName==="TEXTAREA"){out.push(el.value.trim()?"\n"+el.value.trim()+"\n":"→");}
+    else if(el.tagName==="UL"){Array.prototype.forEach.call(el.children,function(li){out.push("  - "+li.textContent);});}
+    else if(el.tagName==="H2"){out.push("","## "+el.textContent.replace(/(\d+ мин).*$/," ($1)").replace(/^(День \d+|Итог)/,"$1. "));}
+    else if(el.tagName==="P"){out.push(el.textContent);}
+  });
+}
+function exportWeek(n){
+  var sec=document.getElementById(wid(n)),out=["# Неделя "+n+". "+$("h1",sec).textContent];
+  $$(".day",sec).forEach(function(d){walk(d,out);});
+  var ta=document.getElementById("exp-ta-"+n);ta.value=out.join("\n").replace(/\n{3,}/g,"\n\n")+"\n";
+  document.getElementById("exp-"+n).hidden=false;ta.scrollIntoView({block:"nearest"});
+}
+
+/* --- общий текст для тренажёров и настройки --- */
+$$(".src").forEach(function(t){t.value=S.text;t.addEventListener("input",function(){S.text=t.value;$$(".src").forEach(function(o){if(o!==t)o.value=t.value;});save();F.pool={};
+  var v=$(".view:not([hidden])");if(v&&v.id==="pacer")pBuild();if(v&&v.id==="rsvp")rBuild();});});
+function bind(id,key,def,fn){var el=document.getElementById(id);el.value=S.set[key]!=null?S.set[key]:def;
+  function up(){S.set[key]=el.value;save();var o=document.getElementById(id+"v");if(o)o.textContent=el.value;if(fn)fn();}
+  el.addEventListener("input",up);el.addEventListener("change",up);var o=document.getElementById(id+"v");if(o)o.textContent=el.value;}
+function baseBtns(){
+  $$(".basebtns").forEach(function(box){var f=box.getAttribute("data-for"),b=S.base||0;
+    if(!b){box.innerHTML='<span class="hint">Кнопки «от базовой скорости» появятся после первого замера.</span>';return;}
+    box.innerHTML='<span class="hint">От базовой '+b+':</span>'+[["база",1],["+10%",1.1],["+20%",1.2],["+50%",1.5],["×2",2]].map(function(p){return '<button type="button" class="chip" data-for="'+f+'" data-setw="'+Math.round(b*p[1])+'">'+p[0]+'</button>';}).join("");});
+}
+
+/* --- ведущая строка --- */
+var P={g:[],sp:[],i:0,t:null,ms:0};
+function pHalt(){clearTimeout(P.t);P.t=null;$("#p-go").textContent=P.i>0&&P.i<P.g.length?"Продолжить":"Старт";}
+function pStat(){var done=P.i?P.g[P.i-1][1]+1:0;$("#p-stat").textContent=P.sp.length?done+" из "+P.sp.length+" слов · "+fmtT(P.ms/1000):"";}
+function pBuild(){clearTimeout(P.t);P.t=null;var box=$("#p-text");box.innerHTML="";P.sp=[];P.g=[];P.i=0;P.ms=0;var n=+$("#p-c").value;
+  src().split(/\n+/).forEach(function(par){var w=toks(par);if(!w.length)return;var p=document.createElement("p"),off=P.sp.length;
+    w.forEach(function(x){var s=document.createElement("span");s.textContent=x;p.appendChild(s);p.appendChild(document.createTextNode(" "));P.sp.push(s);});
+    groups(w,n).forEach(function(g){P.g.push([g[0]+off,g[1]+off]);});box.appendChild(p);});
+  box.scrollTop=0;pHalt();pStat();}
+function pTick(){var k,a;
+  if(P.i>0){a=P.g[P.i-1];for(k=a[0];k<=a[1];k++)P.sp[k].className="past";}
+  if(P.i>=P.g.length){pHalt();$("#p-go").textContent="Старт";toast("Текст закончился. Перескажите прочитанное в двух предложениях");return;}
+  var g=P.g[P.i];for(k=g[0];k<=g[1];k++)P.sp[k].className="on";
+  var box=$("#p-text");box.scrollTop=P.sp[g[0]].offsetTop-box.clientHeight*0.4;
+  var d=60000/(+$("#p-w").value)*(g[1]-g[0]+1);P.i++;P.ms+=d;pStat();P.t=setTimeout(pTick,d);}
+function pToggle(){if(P.t){pHalt();return;}if(P.i>=P.g.length)pBuild();$("#p-go").textContent="Пауза";pTick();}
+$("#p-go").addEventListener("click",pToggle);$("#p-reset").addEventListener("click",pBuild);
+bind("p-w","pw",220);bind("p-c","pc",3,pBuild);
+
+/* --- поток слов --- */
+var R={g:[],w:[],i:0,t:null};
+function rHalt(){clearTimeout(R.t);R.t=null;$("#r-go").textContent=R.i>0&&R.i<R.g.length?"Продолжить":"Старт";}
+function rStat(){var done=R.i?R.g[R.i-1][1]+1:0;$("#r-stat").textContent=done+" из "+R.w.length+" слов";$("#r-bar").style.width=(R.w.length?done/R.w.length*100:0)+"%";}
+function rBuild(){clearTimeout(R.t);R.t=null;R.w=[];R.g=[];R.i=0;var n=+$("#r-c").value;
+  src().split(/\n+/).forEach(function(par){var w=toks(par),off=R.w.length;R.w=R.w.concat(w);groups(w,n).forEach(function(g){R.g.push([g[0]+off,g[1]+off]);});});
+  $("#r-word").textContent="Нажмите «Старт»";$("#r-word").classList.add("idle");rHalt();rStat();}
+function rTick(){
+  if(R.i>=R.g.length){rHalt();$("#r-go").textContent="Старт";$("#r-word").textContent="Конец текста. О чём он был?";$("#r-word").classList.add("idle");return;}
+  var g=R.g[R.i];$("#r-word").classList.remove("idle");$("#r-word").textContent=R.w.slice(g[0],g[1]+1).join(" ");
+  R.i++;rStat();R.t=setTimeout(rTick,60000/(+$("#r-w").value)*(g[1]-g[0]+1));}
+function rToggle(){if(R.t){rHalt();return;}if(R.i>=R.g.length)rBuild();$("#r-go").textContent="Пауза";rTick();}
+$("#r-go").addEventListener("click",rToggle);$("#r-reset").addEventListener("click",rBuild);
+bind("r-w","rw",300);bind("r-c","rc",2,rBuild);
+document.addEventListener("keydown",function(e){
+  if(e.code!=="Space"||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName))return;
+  var v=$(".view:not([hidden])");if(!v)return;
+  if(v.id==="pacer"){e.preventDefault();pToggle();}else if(v.id==="rsvp"){e.preventDefault();rToggle();}
+});
+
+/* --- вспышка --- */
+var F={cur:"",ok:0,n:0,streak:0,miss:0,state:"idle",t:null,pool:{}};
+function norm(s){return s.toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9]+/g," ").trim();}
+function fPool(n){if(F.pool[n])return F.pool[n];var out=[];
+  src().replace(/\n+/g," ").split(/[.!?…]+\s+/).forEach(function(s){
+    var w=s.split(/\s+/).map(function(x){return x.replace(/^[^A-Za-zА-Яа-яЁё0-9]+|[^A-Za-zА-Яа-яЁё0-9]+$/g,"");}).filter(Boolean);
+    for(var i=0;i+n<=w.length;i++)out.push(w.slice(i,i+n).join(" "));});
+  if(!out.length)out=["мало текста"];F.pool[n]=out;return out;}
+function fStat(){$("#f-stat").textContent="Верно "+F.ok+" из "+F.n;}
+function fReset(){clearTimeout(F.t);F.state="idle";F.ok=0;F.n=0;F.streak=0;F.miss=0;$("#f-stage").textContent="Нажмите «Показать»";$("#f-stage").className="stage idle";$("#f-in").value="";$("#f-in").disabled=true;$("#f-fb").textContent="";$("#f-go").textContent="Показать";fStat();}
+function fShow(){
+  var n=+$("#f-n").value,ms=+$("#f-ms").value,pool=fPool(n),st=$("#f-stage"),inp=$("#f-in"),p;
+  do{p=pool[Math.floor(Math.random()*pool.length)];}while(pool.length>1&&p===F.cur);
+  F.cur=p;F.state="show";inp.value="";inp.disabled=true;$("#f-fb").textContent="";$("#f-fb").className="fb";st.className="stage";st.textContent="+";
+  F.t=setTimeout(function(){st.textContent=p;F.t=setTimeout(function(){st.textContent="•";F.state="answer";inp.disabled=false;inp.focus();$("#f-go").textContent="Проверить";},ms);},600);
+}
+function fCheck(){
+  var good=norm($("#f-in").value)===norm(F.cur),fb=$("#f-fb"),auto=$("#f-auto").checked,ms=$("#f-ms");
+  F.n++;if(good){F.ok++;F.streak++;F.miss=0;}else{F.miss++;F.streak=0;}
+  fb.className="fb "+(good?"good":"bad");fb.textContent=(good?"✓ Верно: ":"✗ Было: ")+F.cur;
+  $("#f-stage").textContent=F.cur;$("#f-stage").className="stage idle";
+  if(auto&&F.streak>=3&&+ms.value>+ms.min){ms.value=+ms.value-50;ms.dispatchEvent(new Event("input"));F.streak=0;fb.textContent+=" · показ сокращён до "+ms.value+" мс";}
+  if(auto&&F.miss>=2&&+ms.value<+ms.max){ms.value=+ms.value+50;ms.dispatchEvent(new Event("input"));F.miss=0;fb.textContent+=" · показ увеличен до "+ms.value+" мс";}
+  F.state="idle";$("#f-go").textContent="Дальше";fStat();$("#f-go").focus();
+}
+function fStep(){if(F.state==="show")return;if(F.state==="answer")fCheck();else fShow();}
+$("#f-go").addEventListener("click",fStep);
+$("#f-in").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();fStep();}});
+bind("f-n","fn",2);bind("f-ms","fms",400);
+
+/* --- таблица Шульте --- */
+var H={next:1,t0:0,t:null,n:5};
+function hIdle(){clearInterval(H.t);H.t=null;var b=S.best[$("#h-n").value];$("#h-best").textContent=b?"Лучшее время для этого размера: "+b.toFixed(1)+" с":"";}
+function hNew(){
+  clearInterval(H.t);H.n=+$("#h-n").value;H.next=1;var N=H.n*H.n,a=[],i,j,x,g=$("#h-grid");
+  for(i=1;i<=N;i++)a.push(i);for(i=N-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=a[i];a[i]=a[j];a[j]=x;}
+  g.style.gridTemplateColumns="repeat("+H.n+",1fr)";g.innerHTML=a.map(function(v){return '<button type="button" data-v="'+v+'">'+v+'</button>';}).join("");
+  $("#h-msg").textContent="Ищите 1";H.t0=Date.now();
+  H.t=setInterval(function(){$("#h-clock").textContent=((Date.now()-H.t0)/1000).toFixed(1)+" с";},100);
+}
+$("#h-grid").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||!H.t)return;var N=H.n*H.n;
+  if(+b.getAttribute("data-v")===H.next){H.next++;
+    if(H.next>N){clearInterval(H.t);H.t=null;var s=(Date.now()-H.t0)/1000;$("#h-clock").textContent=s.toFixed(1)+" с";
+      var k=String(H.n),rec=!S.best[k]||s<S.best[k];if(rec){S.best[k]=s;save();}
+      $("#h-msg").textContent="Готово за "+s.toFixed(1)+" с"+(rec?": это ваш лучший результат":"");hIdle();}
+    else $("#h-msg").textContent="Ищите "+H.next;
+  }else{b.classList.add("bad");setTimeout(function(){b.classList.remove("bad");},300);}
+});
+$("#h-go").addEventListener("click",hNew);$("#h-n").addEventListener("change",function(){$("#h-grid").innerHTML="";$("#h-msg").textContent="";$("#h-clock").textContent="0.0 с";hIdle();});
+
+/* --- замер скорости --- */
+var T={t0:0,t:null,sec:0,words:0,kind:"",idx:-1,res:null,order:[]};
+var stSrc=$("#st-src");
+function stOptions(){var v=stSrc.value;stSrc.innerHTML=TEXTS.map(function(t,i){return '<option value="c'+i+'">Контрольный текст №'+(i+1)+" · "+esc(t.title)+" · "+t.week+(S.done["c"+i]?" (уже читали)":"")+'</option>';}).join("")+
+  '<option value="paper">Бумажная или электронная книга</option><option value="paste">Свой текст: вставить в окно</option>';if(v)stSrc.value=v;}
+function stShow(id){["st-setup","st-run","st-after","st-result"].forEach(function(x){document.getElementById(x).hidden=x!==id;});}
+function stSetup(){var v=stSrc.value;$("#st-pastebox").hidden=v!=="paste";
+  $("#st-hint").textContent=v==="paper"?"Отметьте в книге место, с которого начнёте. После «Начать чтение» читайте 3–5 минут, затем нажмите «Дочитал» и отметьте, где остановились.":
+    v==="paste"?"Вставьте текст на 3–5 минут чтения: 700–1500 слов.":
+    (S.done[v]?"Этот текст вы уже читали: повторный результат будет завышен. Для честного замера возьмите следующий или свою книгу.":"Читайте в обычном темпе. После текста будет пять вопросов, сам текст скроется.");}
+stSrc.addEventListener("change",stSetup);
+function stHalt(){clearInterval(T.t);T.t=null;}
+$("#st-start").addEventListener("click",function(){
+  var v=stSrc.value,box=$("#st-text"),text="";T.kind=v;T.idx=-1;
+  if(v==="paste"){text=$("#st-paste").value.trim();if(wc(text)<50){toast("Вставьте текст хотя бы на 50 слов");return;}}
+  else if(v!=="paper"){T.idx=+v.slice(1);text=TEXTS[T.idx].text;}
+  T.words=text?wc(text):0;box.hidden=!text;$("#st-paper").hidden=!!text;
+  box.innerHTML=text.split(/\n+/).map(function(p){return "<p>"+esc(p)+"</p>";}).join("");
+  stShow("st-run");T.t0=Date.now();$("#st-clock").textContent="0:00";
+  T.t=setInterval(function(){$("#st-clock").textContent=fmtT((Date.now()-T.t0)/1000);},500);
+  $("#st-run").scrollIntoView({block:"start"});box.scrollTop=0;
+});
+$("#st-cancel").addEventListener("click",function(){stHalt();$("#st-text").innerHTML="";stShow("st-setup");});
+$("#st-stop").addEventListener("click",function(){
+  stHalt();T.sec=(Date.now()-T.t0)/1000;$("#st-text").innerHTML="";
+  var quiz=$("#st-quiz"),self=$("#st-self");
+  if(T.idx>=0){self.hidden=true;quiz.hidden=false;
+    quiz.innerHTML=TEXTS[T.idx].q.map(function(q,qi){var ord=[0,1,2,3].sort(function(){return Math.random()-0.5;});
+      return '<fieldset class="q"><legend>'+(qi+1)+". "+esc(q[0])+"</legend>"+ord.map(function(oi){return '<label class="chk"><input type="radio" name="q'+qi+'" value="'+oi+'"><span>'+esc(q[1][oi])+"</span></label>";}).join("")+"</fieldset>";}).join("");
+  }else{quiz.hidden=true;quiz.innerHTML="";self.hidden=false;$("#st-paperwords").hidden=T.kind!=="paper";$("#st-words").value=T.words||"";}
+  $("#st-time").textContent="Время чтения: "+fmtT(T.sec);stShow("st-after");$("#st-after").scrollIntoView({block:"start"});
+});
+["st-pages","st-lines","st-wpl"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){
+  var v=(+$("#st-pages").value||0)*(+$("#st-lines").value||0)*(+$("#st-wpl").value||0);if(v)$("#st-words").value=Math.round(v);});});
+$("#st-calc").addEventListener("click",function(){
+  var comp,words=T.words;
+  if(T.idx>=0){var qs=TEXTS[T.idx].q,ok=0,miss=0;qs.forEach(function(q,qi){var r=$('input[name="q'+qi+'"]:checked');if(!r)miss++;else if(r.value==="0")ok++;});
+    if(miss){toast("Ответьте на все вопросы: осталось "+miss);return;}comp=Math.round(ok/qs.length*100);}
+  else{words=Math.round(+$("#st-words").value||0);if(words<20){toast("Укажите, сколько слов прочитано");return;}comp=+$("#st-comp").value;}
+  if(T.sec<5){toast("Слишком короткий замер");return;}
+  var wpm=Math.round(words/(T.sec/60)),eff=Math.round(wpm*comp/100),mode=$("#st-mode").value;
+  T.res={d:today(),w:+$("#st-week").value||"",src:T.idx>=0?"Контрольный №"+(T.idx+1):(T.kind==="paper"?"Своя книга":"Свой текст"),mode:mode,words:words,sec:Math.round(T.sec),wpm:wpm,comp:comp,eff:eff,note:""};
+  $("#st-kw").textContent=wpm;$("#st-kc").textContent=comp+"%";$("#st-ke").textContent=eff;
+  $("#st-verdict").textContent=mode==="skim"?(comp>=50?"Для просмотра это рабочий результат: основное вы взяли. Запишите скорость как свою скорость просмотра.":"Меньше половины смысла: просмотр шёл быстрее, чем вы успевали выбирать главное. Чаще останавливайтесь на первых фразах абзацев."):
+    (comp>=80?"Понимание в норме. В следующий раз можно прибавить 10–15% к темпу.":comp>=60?"Понимание на границе. Закрепите эту скорость, прежде чем прибавлять.":"Понимание ниже 60%: это скорость просмотра, а не чтения. Сбавьте темп на 15–20%.");
+  $("#st-note").value="";stShow("st-result");
+});
+$("#st-save").addEventListener("click",function(){if(!T.res)return;T.res.w=+$("#st-week").value||"";T.res.note=$("#st-note").value.trim();
+  if(T.idx>=0)S.done["c"+T.idx]=1;addLog(T.res);T.res=null;S.set.week=$("#st-week").value;save();toast("Сохранено в журнал замеров");stOptions();stSetup();stShow("st-setup");});
+$("#st-again").addEventListener("click",function(){T.res=null;stShow("st-setup");});
+$("#st-week").value=S.set.week||1;
+
+/* --- журнал --- */
+function addLog(e){S.log.push(e);if(!S.base&&e.mode==="read")S.base=e.wpm;save();renderLog();}
+function reads(){return S.log.filter(function(e){return e.mode==="read";});}
+function renderLog(){
+  var rows=$("#j-rows"),has=S.log.length>0;$("#j-empty").hidden=has;$("#j-tablewrap").hidden=!has;
+  rows.innerHTML=S.log.map(function(e,i){return "<tr><td>"+esc(e.d)+"</td><td>"+(e.w||"")+"</td><td>"+esc(e.src)+(e.mode==="skim"?" · просмотр":"")+(e.note?'<br><span class="hint">'+esc(e.note)+"</span>":"")+'</td><td class="n">'+e.words+'</td><td class="n">'+fmtT(e.sec)+'</td><td class="n">'+e.wpm+'</td><td class="n">'+e.comp+'%</td><td class="n"><b>'+e.eff+'</b></td><td><button type="button" class="linkbtn" data-del="'+i+'" aria-label="Удалить запись">удалить</button></td></tr>';}).join("");
+  var r=reads(),a=r[0],b=r[r.length-1];
+  $("#j-k1").textContent=a?a.wpm:"—";$("#j-k1t").textContent=a?"понимание "+a.comp+"%, эффективная "+a.eff:"нет замеров";
+  $("#j-k2").textContent=b&&r.length>1?b.wpm:"—";$("#j-k2t").textContent=b&&r.length>1?"понимание "+b.comp+"%, эффективная "+b.eff:"нужен второй замер";
+  if(r.length>1&&a.eff){var ch=Math.round((b.eff/a.eff-1)*100);$("#j-k3").textContent=(ch>0?"+":"")+ch+"%";$("#j-k3t").textContent="эффективная скорость: "+a.eff+" → "+b.eff;}
+  else{$("#j-k3").textContent="—";$("#j-k3t").textContent="";}
+  $("#j-base").value=S.base||"";chart(r);
+}
+$("#j-base").addEventListener("change",function(){S.base=Math.max(0,Math.round(+this.value||0));save();});
+$("#j-add").addEventListener("click",function(){
+  var words=Math.round(+$("#j-words").value||0),sec=(+$("#j-min").value||0)*60+(+$("#j-sec").value||0),comp=Math.round(+$("#j-comp").value||0);
+  if(words<20||sec<5||comp<0||comp>100){toast("Заполните слова, время и понимание от 0 до 100");return;}
+  var wpm=Math.round(words/(sec/60));
+  addLog({d:$("#j-date").value||today(),w:+$("#j-week").value||"",src:$("#j-src").value.trim()||"Своя книга",mode:$("#j-mode").value,words:words,sec:sec,wpm:wpm,comp:comp,eff:Math.round(wpm*comp/100),note:$("#j-note").value.trim()});
+  ["j-words","j-min","j-sec","j-comp","j-note"].forEach(function(id){document.getElementById(id).value="";});toast("Запись добавлена");
+});
+$("#j-date").value=today();
+function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+$("#j-csv").addEventListener("click",function(){
+  var out=["date,week,source,mode,words,seconds,wpm,comprehension_percent,effective_wpm,notes"];
+  S.log.forEach(function(e){out.push([e.d,e.w,e.src,e.mode==="skim"?"skim":"read",e.words,e.sec,e.wpm,e.comp,e.eff,e.note].map(csvCell).join(","));});
+  $("#j-csv-ta").value=out.join("\n")+"\n";$("#j-csvbox").hidden=false;
+});
+$("#j-reset").addEventListener("click",function(){var b=this;if(b.getAttribute("data-arm")){S.log=[];S.base=0;S.done={};save();renderLog();stOptions();b.removeAttribute("data-arm");b.textContent="Очистить журнал";toast("Журнал очищен");}
+  else{b.setAttribute("data-arm","1");b.textContent="Нажмите ещё раз, чтобы удалить все замеры";setTimeout(function(){b.removeAttribute("data-arm");b.textContent="Очистить журнал";},4000);}});
+
+/* --- график: одна ось, слова в минуту --- */
+function chart(r){
+  var box=$("#j-chart"),wrap=$("#j-chartwrap");wrap.hidden=r.length<2;if(r.length<2){box.innerHTML="";return;}
+  var W=720,Hh=280,L=44,Rr=118,Tt=14,B=34,pw=W-L-Rr,ph=Hh-Tt-B,max=0;
+  r.forEach(function(e){max=Math.max(max,e.wpm,e.eff);});
+  var step=max>600?200:max>250?100:50,top=Math.ceil(max*1.08/step)*step;
+  function X(i){return L+(r.length===1?pw/2:pw*i/(r.length-1));}
+  function Y(v){return Tt+ph-ph*v/top;}
+  var s='<svg viewBox="0 0 '+W+" "+Hh+'" role="img" aria-label="Скорость и эффективная скорость по замерам обычного чтения">',v,i;
+  for(v=0;v<=top;v+=step)s+='<line class="grid" x1="'+L+'" x2="'+(L+pw)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+"</text>";
+  var every=Math.ceil(r.length/8);
+  r.forEach(function(e,i){if(i%every===0||i===r.length-1)s+='<text class="ax" x="'+X(i)+'" y="'+(Hh-10)+'" text-anchor="middle">'+e.d.slice(8)+"."+e.d.slice(5,7)+"</text>";});
+  [["wpm","s1","Скорость"],["eff","s2","Эффективная"]].forEach(function(d){
+    s+='<polyline class="ln '+d[1]+'" points="'+r.map(function(e,i){return X(i)+","+Y(e[d[0]]);}).join(" ")+'"/>';
+    r.forEach(function(e,i){s+='<circle class="pt '+d[1]+'" cx="'+X(i)+'" cy="'+Y(e[d[0]])+'" r="4"/>';});});
+  var e=r[r.length-1],y1=Y(e.wpm),y2=Y(e.eff);if(y2-y1<16){var m=(y1+y2)/2;y1=m-8;y2=m+8;}
+  s+='<text class="lab" x="'+(L+pw+10)+'" y="'+(y1+4)+'">Скорость '+e.wpm+'</text><text class="lab" x="'+(L+pw+10)+'" y="'+(y2+4)+'">Эффективная '+e.eff+"</text>";
+  s+='<line class="cross" id="j-cross" y1="'+Tt+'" y2="'+(Tt+ph)+'" x1="0" x2="0" hidden/>';
+  r.forEach(function(e,i){var w=r.length>1?pw/(r.length-1):pw;s+='<rect class="hit" data-i="'+i+'" x="'+(X(i)-w/2)+'" y="'+Tt+'" width="'+w+'" height="'+ph+'" tabindex="0" aria-label="'+esc(e.d+": скорость "+e.wpm+", понимание "+e.comp+"%, эффективная "+e.eff)+'"/>';});
+  box.innerHTML=s+"</svg>";
+  var tip=$("#j-tip"),cross=$("#j-cross");
+  function show(t){var i=+t.getAttribute("data-i"),e=r[i];cross.removeAttribute("hidden");cross.setAttribute("x1",X(i));cross.setAttribute("x2",X(i));
+    tip.innerHTML="<b>"+esc(e.d)+"</b> · "+esc(e.src)+'<br><i class="sw s1"></i>Скорость <b>'+e.wpm+'</b><br><i class="sw s2"></i>Эффективная <b>'+e.eff+"</b><br>Понимание "+e.comp+"%";
+    tip.hidden=false;var pct=X(i)/W;tip.style.left=(pct*100)+"%";tip.style.transform="translateX("+(pct>0.6?"-105%":"5%")+")";}
+  function hide(){tip.hidden=true;cross.setAttribute("hidden","");}
+  $$(".hit",box).forEach(function(h){h.addEventListener("mouseenter",function(){show(h);});h.addEventListener("focus",function(){show(h);});h.addEventListener("click",function(){show(h);});h.addEventListener("blur",hide);});
+  box.addEventListener("mouseleave",hide);
+}
+
+function haltAll(){pHalt();rHalt();clearTimeout(F.t);clearInterval(H.t);H.t=null;if(T.t){stHalt();$("#st-text").innerHTML="";stShow("st-setup");}}
+stOptions();stSetup();progress();route();
+})();
+
+</script>
+<script src="../_shared/cloud-save.js" data-course="reading" data-key="readcourse:v1"></script>
+</body>
+</html>
