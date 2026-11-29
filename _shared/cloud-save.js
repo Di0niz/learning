@@ -132,7 +132,7 @@
     ".cs-panel{position:fixed;right:16px;bottom:68px;z-index:41;width:min(320px,calc(100vw - 32px));padding:16px;border-radius:14px;" +
     "border:1px solid var(--line,#ccc);background:var(--surface,var(--paper,#fff));color:var(--ink,#111);" +
     "box-shadow:0 8px 28px rgba(0,0,0,.2);font:14px/1.45 system-ui,-apple-system,sans-serif}" +
-    ".cs-panel[hidden]{display:none}.cs-panel b{display:block;margin-bottom:4px}" +
+    ".cs-panel[hidden],.cs-panel [hidden]{display:none!important}.cs-panel b{display:block;margin-bottom:4px}" +
     ".cs-panel p{margin:0 0 12px;color:var(--muted,#666)}" +
     ".cs-panel button{display:block;width:100%;margin-top:8px;padding:12px;border-radius:10px;font:600 14px system-ui,-apple-system,sans-serif;" +
     "cursor:pointer;border:1px solid var(--line,#ccc);background:transparent;color:inherit}" +
