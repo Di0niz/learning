@@ -13,7 +13,7 @@
   "use strict";
 
   // Адрес функции после деплоя (cloud/deploy.sh печатает его в конце).
-  var ENDPOINT = "";
+  var ENDPOINT = "https://functions.yandexcloud.net/d4edqujnf7spgbb07nht";
 
   var me = document.currentScript;
   var COURSE = me && me.getAttribute("data-course");

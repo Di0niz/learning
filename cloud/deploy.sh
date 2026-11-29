@@ -3,10 +3,12 @@
 #   приватный бакет, сервисный аккаунт с правом загрузки, публичная Cloud Function.
 # Повторный запуск безопасен: существующие ресурсы переиспользуются, выпускается новая версия функции.
 #
-#   cloud/deploy.sh <bucket-name> [folder-id]
+#   [YC_PROFILE=learning] cloud/deploy.sh <bucket-name> [folder-id]
 #
 # Токен для устройств хранится в cloud/.token (в git не попадает).
 set -euo pipefail
+
+yc() { command yc ${YC_PROFILE:+--profile "$YC_PROFILE"} "$@"; }
 
 BUCKET="${1:?Укажите имя бакета: cloud/deploy.sh <bucket-name> [folder-id]}"
 FOLDER_ID="${2:-$(yc config get folder-id)}"
@@ -22,7 +24,7 @@ if ! yc storage bucket get "$BUCKET" >/dev/null 2>&1; then
   yc storage bucket create --name "$BUCKET" "${F[@]}" --default-storage-class standard
 fi
 
-SA_ID="$(yc iam service-account get "$SA_NAME" "${F[@]}" --format json 2>/dev/null | python3 -c 'import sys,json;print(json.load(sys.stdin)["id"])' || true)"
+SA_ID="$(yc iam service-account get "$SA_NAME" "${F[@]}" --format json 2>/dev/null | python3 -c 'import sys,json;print(json.load(sys.stdin)["id"])' 2>/dev/null || true)"
 if [ -z "$SA_ID" ]; then
   SA_ID="$(yc iam service-account create --name "$SA_NAME" "${F[@]}" --format json | python3 -c 'import sys,json;print(json.load(sys.stdin)["id"])')"
 fi
