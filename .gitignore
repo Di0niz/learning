@@ -23,6 +23,10 @@
 /speaking/*
 !/speaking/index.html
 
+!/claude-architect/
+/claude-architect/*
+!/claude-architect/course.html
+
 /cloud/.token
 /cloud/.bucket
 .DS_Store
